@@ -519,6 +519,15 @@ function slug(value) {
     .replace(/^-|-$/g, "");
 }
 
+function trackEvent(path, title) {
+  if (!window.goatcounter || typeof window.goatcounter.count !== "function") return;
+  window.goatcounter.count({
+    path: `/event/${path}`,
+    title,
+    event: true,
+  });
+}
+
 function normalizeText(value) {
   return String(value)
     .normalize("NFD")
@@ -1341,6 +1350,7 @@ function bindInteractions() {
     const reelAction = event.target.closest("[data-reel-action]");
     if (reelAction) {
       const action = reelAction.dataset.reelAction;
+      trackEvent(`reel/${action}`, `Reel: ${action}`);
       if (action === "prev") {
         reelState.paused = true;
         moveReel(-1);
@@ -1361,14 +1371,26 @@ function bindInteractions() {
 
     const languageButton = event.target.closest("[data-language-option]");
     if (languageButton) {
-      setLanguage(languageButton.dataset.languageOption);
+      const language = languageButton.dataset.languageOption;
+      if (language !== currentLanguage) trackEvent(`language/${language}`, `Language: ${language.toUpperCase()}`);
+      setLanguage(language);
+      return;
+    }
+
+    const mailLink = event.target.closest("a[href^='mailto:']");
+    if (mailLink) {
+      trackEvent("contact/email", "Contact: email click");
       return;
     }
 
     const openButton = event.target.closest("[data-open-project]");
     if (openButton) {
       const project = findProjectById(openButton.dataset.openProject);
-      if (project) openProject(project);
+      if (project) {
+        const source = openButton.closest(".montage-item") ? "reel" : openButton.closest(".work-card") ? "work-grid" : "other";
+        trackEvent(`project-open/${slug(project.title)}`, `Project open: ${project.title} (${source})`);
+        openProject(project);
+      }
       return;
     }
 
@@ -1381,6 +1403,8 @@ function bindInteractions() {
     const filterButton = event.target.closest("[data-filter]");
     if (filterButton) {
       activeFilter = filterButton.dataset.filter;
+      const filter = FILTERS.find((item) => item.id === activeFilter);
+      trackEvent(`filter/${activeFilter}`, `Filter: ${filter ? translateFilterLabel(filter) : activeFilter}`);
       showAllProjects = false;
       renderWorkFilters();
       transitionWorkGrid(renderWorkGrid);
@@ -1393,6 +1417,7 @@ function bindInteractions() {
     const workToggle = event.target.closest("[data-toggle-work]");
     if (workToggle) {
       showAllProjects = !showAllProjects;
+      trackEvent(`work/${showAllProjects ? "view-all" : "show-less"}`, showAllProjects ? "View all projects" : "Show less projects");
       transitionWorkGrid(renderWorkGrid);
       if (!showAllProjects) $("#work")?.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
@@ -1403,6 +1428,7 @@ function bindInteractions() {
       const found = findPiece(selectPiece.dataset.selectPiece);
       if (!found || !drawerState.project) return;
       drawerState.piece = found.piece;
+      trackEvent(`piece-select/${slug(drawerState.project.title)}/${slug(found.piece.title)}`, `Piece select: ${drawerState.project.title} / ${found.piece.title}`);
       const media = $("#drawerMedia");
       if (media && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         media.classList.add("is-switching");
@@ -1422,20 +1448,29 @@ function bindInteractions() {
     const drawerTile = event.target.closest("[data-drawer-gallery-index]");
     if (drawerTile) {
       setDrawerGalleryIndex(Number(drawerTile.dataset.drawerGalleryIndex));
+      if (drawerState.project) {
+        const piece = drawerState.project.pieces[drawerState.galleryIndex];
+        if (piece) trackEvent(`gallery-image/${slug(drawerState.project.title)}/${slug(piece.title)}`, `Gallery image: ${drawerState.project.title} / ${piece.title}`);
+      }
       return;
     }
 
     if (event.target.closest("[data-drawer-carousel-prev]")) {
       setDrawerGalleryIndex(drawerState.galleryIndex - 1);
+      if (drawerState.project) trackEvent(`gallery-nav/${slug(drawerState.project.title)}/prev`, `Gallery nav: ${drawerState.project.title} / prev`);
       return;
     }
 
     if (event.target.closest("[data-drawer-carousel-next]")) {
       setDrawerGalleryIndex(drawerState.galleryIndex + 1);
+      if (drawerState.project) trackEvent(`gallery-nav/${slug(drawerState.project.title)}/next`, `Gallery nav: ${drawerState.project.title} / next`);
       return;
     }
 
     if (event.target.closest("[data-gallery-fullscreen-close]")) {
+      if (drawerState.project?.kind === "gallery") {
+        trackEvent(`gallery-fullscreen/${slug(drawerState.project.title)}/close`, `Gallery fullscreen: ${drawerState.project.title} / close`);
+      }
       closeCarouselFullscreen();
       return;
     }
@@ -1446,6 +1481,7 @@ function bindInteractions() {
       if (!found) return;
       const { piece } = found;
       if (piece.provider === "pending-youtube") return;
+      trackEvent(`video-play/${slug(found.project.title)}/${slug(piece.title)}`, `Video play: ${found.project.title} / ${piece.title}`);
       if (piece.provider === "youtube") {
         videoButton.replaceWith(youtubeEmbedMarkup(piece));
       } else {
@@ -1484,17 +1520,23 @@ function bindInteractions() {
     if (tile) {
       galleryState.index = Number(tile.dataset.galleryIndex);
       galleryState.mode = "carousel";
+      if (galleryState.project) {
+        const piece = galleryState.project.pieces[galleryState.index];
+        if (piece) trackEvent(`gallery-image/${slug(galleryState.project.title)}/${slug(piece.title)}`, `Gallery image: ${galleryState.project.title} / ${piece.title}`);
+      }
       renderGallery();
       return;
     }
 
     if (event.target.closest("[data-carousel-prev]")) {
       setPageGalleryIndex(galleryState.index - 1);
+      if (galleryState.project) trackEvent(`gallery-nav/${slug(galleryState.project.title)}/prev`, `Gallery nav: ${galleryState.project.title} / prev`);
       return;
     }
 
     if (event.target.closest("[data-carousel-next]")) {
       setPageGalleryIndex(galleryState.index + 1);
+      if (galleryState.project) trackEvent(`gallery-nav/${slug(galleryState.project.title)}/next`, `Gallery nav: ${galleryState.project.title} / next`);
       return;
     }
 
@@ -1503,6 +1545,7 @@ function bindInteractions() {
       $("#projectDrawer")?.classList.add("is-gallery-fullscreen");
       const fullscreen = $("#projectDrawer [data-carousel-fullscreen]");
       if (fullscreen) fullscreen.textContent = uiText("exitFullscreen");
+      trackEvent(`gallery-fullscreen/${slug(drawerState.project.title)}/open`, `Gallery fullscreen: ${drawerState.project.title} / open`);
       return;
     }
 
@@ -1511,10 +1554,12 @@ function bindInteractions() {
       if (drawer?.classList.contains("is-open") && drawerState.project?.kind === "gallery") {
         const isFullscreen = drawer.classList.toggle("is-gallery-fullscreen");
         event.target.textContent = isFullscreen ? uiText("exitFullscreen") : uiText("fullscreen");
+        trackEvent(`gallery-fullscreen/${slug(drawerState.project.title)}/${isFullscreen ? "open" : "close"}`, `Gallery fullscreen: ${drawerState.project.title} / ${isFullscreen ? "open" : "close"}`);
         return;
       }
       const view = event.target.closest(".carousel-view") || $(".carousel-view");
       if (document.fullscreenElement || document.webkitFullscreenElement || view?.classList.contains("is-fallback-fullscreen")) {
+        if (galleryState.project) trackEvent(`gallery-fullscreen/${slug(galleryState.project.title)}/close`, `Gallery fullscreen: ${galleryState.project.title} / close`);
         closeCarouselFullscreen();
         return;
       }
@@ -1525,6 +1570,7 @@ function bindInteractions() {
       } else {
         view?.classList.add("is-fallback-fullscreen");
       }
+      if (galleryState.project) trackEvent(`gallery-fullscreen/${slug(galleryState.project.title)}/open`, `Gallery fullscreen: ${galleryState.project.title} / open`);
     }
   });
 
