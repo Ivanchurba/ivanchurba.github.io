@@ -1,14 +1,14 @@
 window.PORTFOLIO_DATA = {
   "profile": {
     "name": "Ivan Churba",
-    "role": "Edición, generación visual y contenido audiovisual",
+    "role": "Edición, generación audiovisual y contenido audiovisual",
     "email": "ivan.churba@gmail.com"
   },
   "sections": [
     {
       "title": "Edición + Generación",
       "kicker": "Edición + Generación",
-      "description": "Piezas donde edición, generación visual y adaptación audiovisual trabajan juntas.",
+      "description": "Piezas donde edición, generación audiovisual y adaptación audiovisual trabajan juntas.",
       "href": "edicion-generacion-ia.html",
       "accent": "#8b5cf6",
       "slug": "edicion-generacion-ia",
@@ -498,9 +498,9 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
-      "title": "Imagen + Video IA",
-      "kicker": "Imagen + Video IA",
-      "description": "Piezas de generación visual, imagen y video para campañas, productos y contenidos digitales.",
+      "title": "Generación Imagen y Video IA",
+      "kicker": "Generación Imagen y Video IA",
+      "description": "Piezas de generación audiovisual, imagen y video para campañas, productos y contenidos digitales.",
       "href": "generacion-ia.html",
       "accent": "#8b5cf6",
       "slug": "generacion-imagen-video-ia",
@@ -620,20 +620,6 @@ window.PORTFOLIO_DATA = {
               "youtubeId": "S8jC0fGXpcI",
               "youtubeUrl": "https://youtu.be/S8jC0fGXpcI",
               "embedUrl": "https://www.youtube.com/embed/S8jC0fGXpcI"
-            },
-            {
-              "id": "youtube-colecciones-la-nacion-topa",
-              "title": "Topa",
-              "type": "video",
-              "preview": "assets/posters/custom-thumbnails/colecciones-topa.webp",
-              "original": "https://youtu.be/3ZPMJCiI4Fs",
-              "full": "https://youtu.be/3ZPMJCiI4Fs",
-              "extension": "YouTube",
-              "sizeMb": 0,
-              "provider": "youtube",
-              "youtubeId": "3ZPMJCiI4Fs",
-              "youtubeUrl": "https://youtu.be/3ZPMJCiI4Fs",
-              "embedUrl": "https://www.youtube.com/embed/3ZPMJCiI4Fs"
             },
             {
               "id": "youtube-colecciones-la-nacion-fito",
@@ -1612,6 +1598,45 @@ window.PORTFOLIO_DATA = {
       "accent": "#c026d3",
       "slug": "producciones",
       "projects": [
+        {
+          "title": "Topa",
+          "description": "Pieza realizada en estudio para Colecciones La Nación, edición Topa, con producción real y trabajo con personas en set.",
+          "kind": "video",
+          "galleryHref": "",
+          "mainId": "youtube-colecciones-la-nacion-topa",
+          "main": {
+            "id": "youtube-colecciones-la-nacion-topa",
+            "title": "Pieza principal",
+            "type": "video",
+            "preview": "assets/posters/custom-thumbnails/colecciones-topa.webp",
+            "original": "https://youtu.be/3ZPMJCiI4Fs",
+            "full": "https://youtu.be/3ZPMJCiI4Fs",
+            "extension": "YouTube",
+            "sizeMb": 0,
+            "provider": "youtube",
+            "youtubeId": "3ZPMJCiI4Fs",
+            "youtubeUrl": "https://youtu.be/3ZPMJCiI4Fs",
+            "embedUrl": "https://www.youtube.com/embed/3ZPMJCiI4Fs"
+          },
+          "pieces": [
+            {
+              "id": "youtube-colecciones-la-nacion-topa",
+              "title": "Pieza principal",
+              "type": "video",
+              "preview": "assets/posters/custom-thumbnails/colecciones-topa.webp",
+              "original": "https://youtu.be/3ZPMJCiI4Fs",
+              "full": "https://youtu.be/3ZPMJCiI4Fs",
+              "extension": "YouTube",
+              "sizeMb": 0,
+              "provider": "youtube",
+              "youtubeId": "3ZPMJCiI4Fs",
+              "youtubeUrl": "https://youtu.be/3ZPMJCiI4Fs",
+              "embedUrl": "https://www.youtube.com/embed/3ZPMJCiI4Fs"
+            }
+          ],
+          "brandLogo": "assets/logos/colecciones-ln.png",
+          "brandLogoAnimation": "spotlight"
+        },
         {
           "title": "Copas Racing",
           "description": "Registro fotográfico realizado junto al plantel de primera de Racing Club y sus familias con la Copa Sudamericana y la Recopa Sudamericana obtenidas por el club.",

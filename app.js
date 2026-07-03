@@ -11,22 +11,47 @@ let reelState = { active: 0, paused: false, manualPaused: false, hoverPaused: fa
 let reelPointerStart = null;
 let heroSliderTween = null;
 let carouselPointerStart = null;
+let carouselSwipeSuppressedUntil = 0;
+
+if ("scrollRestoration" in window.history) {
+  window.history.scrollRestoration = "manual";
+}
 
 const FILTERS = [
   { id: "all", label: "Todos" },
   { id: "edicion-generacion-ia", label: "Edición + Generación" },
-  { id: "generacion-imagen-video-ia", label: "Imagen + Video IA" },
+  { id: "generacion-imagen-video-ia", label: "Generación Imagen y Video IA" },
   { id: "producciones", label: "Producciones" },
 ];
 
-const HOME_GRID_PROJECTS = [
+const PROJECT_PRIORITY = [
   "Bon o Bon Supreme",
   "Cofler Extra",
   "BNA Mundial",
+  "Alfajor GOAT",
   "Cofler Cups",
-  "Colecciones La Nación",
   "Coppel México",
+  "Colecciones La Nación",
+  "Topa",
+  "Hogareñas",
+  "Cofler Dulce de Leche",
+  "Copas Racing",
+  "T-Mobile / Bad Bunny",
+  "Toddler Cambias",
+  "Zurich Hogar Gamer",
+  "Poxipol",
+  "Arcor Pascuas",
+  "Arcor Navidad",
+  "Arcor Halloween",
+  "Animatic Santa Fe",
+  "Animatic Imperial",
+  "Animatic Seguros",
+  "Cofler Gold",
+  "UNICEF",
+  "Cofler Obleas Max",
 ];
+
+const HOME_GRID_PROJECTS = PROJECT_PRIORITY;
 
 const HOME_REEL_PROJECTS = [
   "Bon o Bon Supreme",
@@ -103,6 +128,10 @@ const PROJECT_DETAILS = {
   "Colecciones La Nación": {
     role: "Generación de imágenes y video IA",
     brief: "Sistema de piezas audiovisuales para Colecciones La Nación, con videos individuales desarrollados para distintas entregas de la sección.",
+  },
+  "Topa": {
+    role: "Asistencia de dirección",
+    brief: "Pieza realizada en estudio para Colecciones La Nación, edición Topa, con producción real y trabajo con personas en set.",
   },
   "Hamlet": {
     role: "Generación de imágenes y video IA",
@@ -192,7 +221,7 @@ function projectsByTitle(titles) {
 }
 
 function homeOrderedProjects(projects) {
-  const featured = HOME_GRID_PROJECTS
+  const featured = PROJECT_PRIORITY
     .map((title) => projects.find((project) => project.title === title))
     .filter(Boolean);
   const featuredTitles = new Set(featured.map((project) => project.title));
@@ -311,7 +340,7 @@ function projectFilterIds(project) {
 
 function projectSectionLabel(section) {
   if (section.slug === "edicion-generacion-ia") return "Edición + Generación";
-  if (section.slug === "generacion-imagen-video-ia") return "Imagen + Video IA";
+  if (section.slug === "generacion-imagen-video-ia") return "Generación Imagen y Video IA";
   return section.kicker;
 }
 
@@ -326,7 +355,8 @@ function roleItems(project) {
   if (role.includes("edicion")) items.push("Edición de video");
   if (role.includes("generacion de imagen") || role.includes("generacion visual")) items.push("Generación de imagen IA");
   if (role.includes("video ia") || role.includes("generacion de video")) items.push("Generación de video IA");
-  if (role.includes("asistencia")) items.push("Asistencia");
+  if (role.includes("asistencia de direccion")) items.push("Asistencia de dirección");
+  else if (role.includes("asistencia")) items.push("Asistencia");
   if (role.includes("sonido directo")) items.push("Sonido directo");
   if (role.includes("produccion integral")) items.push("Producción integral");
   if (role.includes("storyboard")) items.push("Armado de storyboard");
@@ -380,7 +410,7 @@ function pieceStatusLabel(piece) {
 
 function filteredProjects() {
   const projects = allProjects().filter((project) => activeFilter === "all" || projectFilterIds(project).includes(activeFilter));
-  return activeFilter === "all" ? homeOrderedProjects(projects) : projects;
+  return homeOrderedProjects(projects);
 }
 
 function renderHome() {
@@ -805,8 +835,6 @@ function renderProjectDrawer() {
         <p class="eyebrow">${escapeHtml(projectSectionLabel(project.section))} · ${escapeHtml(projectType(project))}</p>
         <div class="drawer-title-row">
           <h2 id="drawerTitle">${escapeHtml(project.title)}</h2>
-          <span class="drawer-title-separator" aria-hidden="true"></span>
-          <p class="drawer-brief">${escapeHtml(projectBrief(project))}</p>
         </div>
       </div>
       <div class="drawer-context">
@@ -816,6 +844,7 @@ function renderProjectDrawer() {
         <div class="drawer-media" id="drawerMedia">
           ${isGallery ? drawerGalleryFeaturedMarkup() : drawerVideoMarkup(project, drawerState.piece)}
         </div>
+        <p class="drawer-brief drawer-brief-below">${escapeHtml(projectBrief(project))}</p>
         <div class="drawer-related">
           ${isGallery ? drawerGalleryMarkup() : project.pieces.length > 1 ? drawerPieceListMarkup(project) : ""}
         </div>
@@ -841,14 +870,24 @@ function syncDrawerRelatedHeight() {
     const galleryImage = $("#drawerMedia .carousel-image");
     const media = $("#drawerMedia .drawer-video-frame") || galleryImage || $("#drawerMedia .carousel-frame");
     if (!body || !media) return;
-    const height = media.getBoundingClientRect().height;
+    const stage = $(".drawer-stage");
+    const brief = $(".drawer-brief-below");
+    const stageTop = stage?.getBoundingClientRect().top || media.getBoundingClientRect().top;
+    const briefHeight = body.classList.contains("is-gallery-drawer") ? (brief?.getBoundingClientRect().height || 0) : 0;
+    const galleryViewportHeight = Math.max(320, Math.min(window.innerHeight - stageTop - briefHeight - 28, window.innerHeight * 0.72));
+    if (body.classList.contains("is-gallery-drawer")) {
+      body.style.setProperty("--drawer-gallery-viewer-height", `${galleryViewportHeight}px`);
+    }
+    const height = body.classList.contains("is-gallery-drawer") ? galleryViewportHeight : media.getBoundingClientRect().height;
     if (height > 0) body.style.setProperty("--drawer-media-height", `${height}px`);
     if (body.classList.contains("is-gallery-drawer") && galleryImage) {
       const ratio = galleryImage.naturalWidth && galleryImage.naturalHeight
         ? galleryImage.naturalWidth / galleryImage.naturalHeight
         : 16 / 9;
-      const viewportCap = Math.max(420, window.innerWidth * 0.58);
-      const galleryWidth = Math.min(Math.max(height * ratio, 320), viewportCap);
+      const usableHeight = Math.max(height, 320);
+      const viewportCap = Math.max(520, window.innerWidth * 0.62);
+      const minWidth = ratio < 1.15 ? 420 : 560;
+      const galleryWidth = Math.min(Math.max(usableHeight * ratio, minWidth), viewportCap);
       body.style.setProperty("--drawer-gallery-width", `${galleryWidth}px`);
       body.style.setProperty("--drawer-gallery-stage-width", `${galleryWidth + 92}px`);
     }
@@ -904,6 +943,7 @@ function drawerGalleryFeaturedMarkup() {
         </figcaption>
       </figure>
       <button class="carousel-nav carousel-nav-next" data-drawer-carousel-next aria-label="Imagen siguiente">›</button>
+      <button class="gallery-fullscreen-close" data-gallery-fullscreen-close aria-label="Salir de pantalla completa">×</button>
       <button class="carousel-fullscreen" data-carousel-fullscreen>Pantalla completa</button>
     </div>
   `;
@@ -1092,6 +1132,11 @@ function bindInteractions() {
       return;
     }
 
+    if (event.target.closest("[data-gallery-fullscreen-close]")) {
+      closeCarouselFullscreen();
+      return;
+    }
+
     const videoButton = event.target.closest("[data-load-video]");
     if (videoButton) {
       const found = findPiece(videoButton.dataset.loadVideo);
@@ -1150,6 +1195,14 @@ function bindInteractions() {
       return;
     }
 
+    const drawerGalleryFrame = event.target.closest("#projectDrawer .drawer-carousel .carousel-frame");
+    if (drawerGalleryFrame && drawerState.project?.kind === "gallery" && Date.now() > carouselSwipeSuppressedUntil) {
+      $("#projectDrawer")?.classList.add("is-gallery-fullscreen");
+      const fullscreen = $("#projectDrawer [data-carousel-fullscreen]");
+      if (fullscreen) fullscreen.textContent = "Salir de pantalla completa";
+      return;
+    }
+
     if (event.target.closest("[data-carousel-fullscreen]")) {
       const drawer = $("#projectDrawer");
       if (drawer?.classList.contains("is-open") && drawerState.project?.kind === "gallery") {
@@ -1185,6 +1238,7 @@ function bindInteractions() {
     const scope = carouselPointerStart.scope;
     carouselPointerStart = null;
     if (Math.abs(deltaX) < 42 || Math.abs(deltaX) < Math.abs(deltaY)) return;
+    carouselSwipeSuppressedUntil = Date.now() + 350;
     if (scope === "drawer" && drawerState.project?.kind === "gallery") {
       setDrawerGalleryIndex(drawerState.galleryIndex + (deltaX < 0 ? 1 : -1));
       return;
@@ -1255,12 +1309,18 @@ function bindInteractions() {
 
 function init() {
   if (!DATA) return;
+  if (document.body.dataset.page === "home" && !window.location.hash) {
+    window.scrollTo(0, 0);
+  }
   renderHome();
   renderSectionPage();
   renderGalleryPage();
   bindInteractions();
   initGsapMotion();
   window.addEventListener("load", () => {
+    if (document.body.dataset.page === "home" && !window.location.hash) {
+      window.scrollTo(0, 0);
+    }
     initHeroSlider();
     initGsapMotion();
   }, { once: true });
