@@ -183,6 +183,231 @@ const PROJECT_DETAILS = {
   },
 };
 
+const LANGUAGE_STORAGE_KEY = "portfolio-language";
+let currentLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY) === "en" ? "en" : "es";
+
+const UI_TRANSLATIONS = {
+  es: {
+    documentTitle: "Ivan Churba | Portfolio Audiovisual V2",
+    metaDescription: "Portfolio audiovisual de Ivan Churba: edición, generación audiovisual, producción, postproducción, sonido y contenido para marcas.",
+    brandSubtitle: "Portfolio audiovisual",
+    navProjects: "Proyectos",
+    navContact: "Contacto",
+    heroEyebrow: "Portfolio audiovisual",
+    heroLead: "Edición, generación audiovisual, producción, postproducción y sonido para piezas de marca, campañas y contenidos digitales.",
+    viewProjects: "Ver proyectos",
+    contact: "Contacto",
+    interactiveReel: "Reel interactivo",
+    choosePiece: "Elegí una pieza",
+    previousProject: "Proyecto anterior",
+    nextProject: "Proyecto siguiente",
+    selectedProjects: "Proyectos seleccionados",
+    workIntro: "Una selección de trabajos de edición, generación, imagen, postproducción y piezas audiovisuales para marcas.",
+    contactEyebrow: "Contacto",
+    contactTitle: "Hablemos de tu próximo proyecto.",
+    contactText: "Consultas por piezas audiovisuales, edición, generación audiovisual, producción o sonido directo.",
+    writeEmail: "Escribir mail",
+    close: "Cerrar",
+    roleLabel: "Participación",
+    viewDetails: "Ver detalle",
+    viewAllProjects: "Ver todos los proyectos",
+    showLess: "Ver menos",
+    pause: "Pausar",
+    resume: "Reanudar",
+    fullscreen: "Pantalla completa",
+    exitFullscreen: "Salir de pantalla completa",
+    openGallery: "Abrir galeria",
+    viewGrid: "Ver grilla",
+    mainPiece: "Pieza principal",
+    singlePiece: "Pieza única",
+    youtubePending: "YouTube pendiente",
+    pendingYoutubeLink: "Video pendiente de link de YouTube",
+    openYoutube: "Abrir en YouTube",
+    hidePieces: "Ocultar piezas",
+    gallery: "Galería",
+    storyboard: "Storyboard",
+    video: "Video",
+    image: "Imagen",
+    pieces: "piezas",
+    projects: "proyectos",
+    videos: "videos",
+    images: "imágenes",
+  },
+  en: {
+    documentTitle: "Ivan Churba | Audiovisual Portfolio",
+    metaDescription: "Audiovisual portfolio by Ivan Churba: editing, audiovisual generation, production, post-production, sound, and content for brands.",
+    brandSubtitle: "Audiovisual portfolio",
+    navProjects: "Projects",
+    navContact: "Contact",
+    heroEyebrow: "Audiovisual portfolio",
+    heroLead: "Editing, audiovisual generation, production, post-production, and sound for brand pieces, campaigns, and digital content.",
+    viewProjects: "View projects",
+    contact: "Contact",
+    interactiveReel: "Interactive reel",
+    choosePiece: "Choose a piece",
+    previousProject: "Previous project",
+    nextProject: "Next project",
+    selectedProjects: "Selected projects",
+    workIntro: "A selection of editing, generation, image, post-production, and audiovisual work for brands.",
+    contactEyebrow: "Contact",
+    contactTitle: "Let's talk about your next project.",
+    contactText: "Available for audiovisual pieces, editing, audiovisual generation, production, and location sound.",
+    writeEmail: "Write email",
+    close: "Close",
+    roleLabel: "Role",
+    viewDetails: "View details",
+    viewAllProjects: "View all projects",
+    showLess: "Show less",
+    pause: "Pause",
+    resume: "Resume",
+    fullscreen: "Fullscreen",
+    exitFullscreen: "Exit fullscreen",
+    openGallery: "Open gallery",
+    viewGrid: "View grid",
+    mainPiece: "Main piece",
+    singlePiece: "Single piece",
+    youtubePending: "YouTube pending",
+    pendingYoutubeLink: "YouTube link pending",
+    openYoutube: "Open on YouTube",
+    hidePieces: "Hide pieces",
+    gallery: "Gallery",
+    storyboard: "Storyboard",
+    video: "Video",
+    image: "Image",
+    pieces: "pieces",
+    projects: "projects",
+    videos: "videos",
+    images: "images",
+  },
+};
+
+const FILTER_TRANSLATIONS = {
+  en: {
+    all: "All",
+    "edicion-generacion-ia": "Editing + Generation",
+    "generacion-imagen-video-ia": "AI Image & Video Generation",
+    producciones: "Productions",
+  },
+};
+
+const SECTION_TRANSLATIONS = {
+  en: {
+    "Edición + Generación": "Editing + Generation",
+    "Generación Imagen y Video IA": "AI Image & Video Generation",
+    Producciones: "Productions",
+  },
+};
+
+const PROJECT_TRANSLATIONS = {
+  en: {
+    "Bon o Bon Supreme": "Launch commercial for the new Bon o Bon Supreme, with adaptations produced for both broadcast television and social media platforms.",
+    "Cofler Extra": "Launch spot for the new Cofler Extra, featuring dynamic versions tailored for broadcast and social media.",
+    "BNA Mundial": "Comprehensive advertising campaign developed for Banco Nación ahead of the 2026 World Cup, optimized for TV and digital channels.",
+    "Alfajor GOAT": "High-impact launch video for Arcor's new Alfajor GOAT. The edit focuses on dynamic product presentation, fast-paced rhythm, and strong visual appeal.",
+    "Cofler Cups": "Launch campaign tailored to showcase the new Cofler Cups through a highly engaging, visually driven edit that aligns with the brand's core identity.",
+    "Coppel México": "Series of AI-generated visuals developed specifically for Coppel México's physical stores, utilized across campaign assets and point-of-sale displays.",
+    "Colecciones La Nación": "Audiovisual piece system for Colecciones La Nación, with individual videos developed for different releases within the section.",
+    "Topa": "Studio-produced piece for Colecciones La Nación, Topa edition, developed as a live production with people on set.",
+    "Hogareñas": "Advertising spot created for Arcor Bulgaria, focused on presenting Hogareñas Cereal Mix cookies.",
+    "Cofler Dulce de Leche": "Social media spot created to communicate the launch of Cofler Dulce de Leche, a new product from the Cofler line.",
+    "Copas Racing": "Photographic coverage produced with Racing Club's first team and their families, featuring the Copa Sudamericana and Recopa Sudamericana won by the club.",
+    "T-Mobile / Bad Bunny": "Spot developed for T-Mobile Puerto Rico around a Bad Bunny tour, with a visual approach designed for digital brand communication.",
+    "Toddler Cambias": "Piece developed for the commercial launch campaign of Toddler, a new baby products brand.",
+    "Zurich Hogar Gamer": "Advertising spot developed for Zurich Seguros, with a visual concept centered on home and gaming.",
+    Poxipol: "Pieces developed for Poxipol, with different visual versions adapted to campaign situations and locations.",
+    "Arcor Pascuas": "Pieces developed for Arcor's Easter campaign, with different communications connected to the company's products and sub-brands.",
+    "Arcor Navidad": "Pieces developed for Arcor's Christmas campaign, with different communications connected to the company's products and sub-brands.",
+    "Arcor Halloween": "Pieces developed for Arcor's Halloween campaign, with different communications connected to the company's products and sub-brands.",
+    "Animatic Santa Fe": "Animatic developed as part of a pre-production process. It works as a structural and visual mockup to present a campaign idea, explore tone, rhythm, and narrative before moving toward a final piece.",
+    "Animatic Imperial": "Animatic developed as part of a pre-production process. It works as a structural and visual mockup to present a campaign idea, explore tone, rhythm, and narrative before moving toward a final piece.",
+    "Animatic Seguros": "Animatic developed as part of a pre-production process. It works as a structural and visual mockup to present a campaign idea, explore tone, rhythm, and narrative before moving toward a final piece.",
+    "Cofler Gold": "Piece developed for the launch of Cofler Gold, with a focus on visual presentation, product, and brand communication.",
+    UNICEF: "Audiovisual productions created for UNICEF across different formats and campaigns, including institutional pieces, interviews, and digital content.",
+    "Cofler Obleas Max": "Social media spot created to communicate the launch of Cofler Obleas Max, a new product from the Cofler line.",
+    "Semana de la Dulzura": "Communication piece developed for Arcor around Semana de la Dulzura. It was one of the team's first pieces involving AI tools within the audiovisual process.",
+    "Pizza Para Ocho": "Audiovisual project created for the Iluminación y Cámara II course. It was a group production developed with three classmates, covering the full production process.",
+    "Storyboard Prosegur": "Storyboard developed as part of a pre-production process. It works as a visual mockup to organize narrative sequence, shots, and general tone before moving toward a final piece.",
+    Hamlet: "Audiovisual piece developed for Chocolates Hamlet, with a focus on product, visual presence, and brand communication.",
+  },
+};
+
+const ROLE_TRANSLATIONS = {
+  en: {
+    "Edición de video": "Video editing",
+    "Generación de imagen IA": "AI image generation",
+    "Generación de video IA": "AI video generation",
+    Edición: "Editing",
+    Asistencia: "Assistance",
+    "Asistencia de dirección": "Direction assistance",
+    "Sonido directo": "Location sound",
+    "Producción integral": "Full production",
+    "Armado de storyboard": "Storyboard assembly",
+    "Contenido audiovisual, edición y postproducción": "Audiovisual content, editing, and post-production",
+  },
+};
+
+const PIECE_TRANSLATIONS = {
+  en: {
+    "Pieza principal": "Main piece",
+    "Pieza única": "Single piece",
+    "Versión 1": "Version 1",
+    "Versión 2": "Version 2",
+    "PNT Combustible": "Sponsored Segment - Fuel",
+    "Promo general": "General promo",
+    "Promo Hogar": "Home promo",
+    "Promo Supermercado": "Supermarket promo",
+    Cerveza: "Beer",
+    Dinosaurios: "Dinosaurs",
+    Esqueleto: "Skeleton",
+    "Moda joven dupla - Fondo claro": "Youth fashion (Couples) - Light background",
+    "Moda joven dupla - Fondo amarillo": "Youth fashion (Couples) - Yellow background",
+    "Moda joven - Fondo claro": "Youth fashion - Light background",
+    "Moda joven - Fondo amarillo": "Youth fashion - Yellow background",
+    "Discapacidad - Fondo gris": "Inclusive fashion - Gray background",
+    "Discapacidad - Fondo amarillo": "Inclusive fashion - Yellow background",
+    "Lencería - Fondo claro": "Lingerie - Light background",
+    "Lencería - Fondo amarillo": "Lingerie - Yellow background",
+    "Deportivo dupla - Fondo gris": "Sportswear (Couples) - Gray background",
+    "Deportivo dupla - Fondo claro": "Sportswear (Couples) - Light background",
+    "Mascota - Fondo claro": "Pet - Light background",
+    "Mascota - Fondo amarillo": "Pet - Yellow background",
+    "Niños - Fondo gris": "Kids - Gray background",
+    "Niños - Fondo amarillo": "Kids - Yellow background",
+    "Embarazada - Fondo gris": "Pregnancy - Gray background",
+    "Embarazada - Fondo amarillo": "Pregnancy - Yellow background",
+    "BoB Pascuas": "BoB Easter",
+    "Cofler Huevos": "Cofler Eggs",
+    "Rocklets Cohete": "Rocklets Rocket",
+    Pistachos: "Pistachios",
+    Sillon: "Couch",
+    "Los Álamos Institucional": "Los Álamos Institutional",
+    "Armado Los Álamos": "Los Álamos Setup",
+    "Entrevista Sebastián Waisgrais": "Sebastián Waisgrais Interview",
+    "00 - Detalle inicial": "00 - Opening detail",
+    "01 - Llegada": "01 - Arrival",
+    "02 - Interior auto": "02 - Inside the car",
+    "03 - Baja del auto": "03 - Getting out of the car",
+    "04 - Accion de llegada": "04 - Arrival action",
+    "05 - Salida del auto": "05 - Exiting the car",
+    "06 - Camara de entrada": "06 - Entrance camera",
+    "07 - Plano de transicion": "07 - Transition shot",
+    "08 - Ingreso": "08 - Entry",
+    "09 - Puerta": "09 - Door",
+    "10 - Entra a casa": "10 - Entering the house",
+    "11 - Detalle alarma": "11 - Alarm detail",
+    "12 - Sentada en living": "12 - Seated in the living room",
+    "13 - Living alternativa": "13 - Living room alternate",
+    "14 - Interior bolso": "14 - Inside the bag",
+    "15 - Interior bolso detalle": "15 - Bag detail",
+    "16 - Camara living": "16 - Living room camera",
+    "17 - Guarda raqueta": "17 - Putting away the racket",
+    "18 - Plano intermedio": "18 - Intermediate shot",
+    "19 - Detalle camara": "19 - Camera detail",
+    "20 - Salida de casa": "20 - Leaving the house",
+    "21 - Auto se va": "21 - Car drives away",
+  },
+};
+
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (char) => ({
     "&": "&amp;",
@@ -191,6 +416,60 @@ function escapeHtml(value) {
     '"': "&quot;",
     "'": "&#39;",
   })[char]);
+}
+
+function uiText(key) {
+  return UI_TRANSLATIONS[currentLanguage]?.[key] || UI_TRANSLATIONS.es[key] || key;
+}
+
+function translatedFrom(map, key) {
+  return currentLanguage === "es" ? key : map[currentLanguage]?.[key] || key;
+}
+
+function translateProjectBrief(project) {
+  return currentLanguage === "en"
+    ? PROJECT_TRANSLATIONS.en[project.title] || projectBrief(project)
+    : projectBrief(project);
+}
+
+function translateRole(role) {
+  return translatedFrom(ROLE_TRANSLATIONS, role);
+}
+
+function translatePieceTitle(title) {
+  return translatedFrom(PIECE_TRANSLATIONS, title);
+}
+
+function translateFilterLabel(filter) {
+  return currentLanguage === "en" ? FILTER_TRANSLATIONS.en[filter.id] || filter.label : filter.label;
+}
+
+function translateSectionLabel(label) {
+  return translatedFrom(SECTION_TRANSLATIONS, label);
+}
+
+function setDocumentLanguage() {
+  document.documentElement.lang = currentLanguage;
+  document.title = uiText("documentTitle");
+  const description = document.querySelector("meta[name='description']");
+  if (description) description.setAttribute("content", uiText("metaDescription"));
+}
+
+function applyStaticTranslations() {
+  setDocumentLanguage();
+  $$("[data-i18n]").forEach((node) => {
+    node.textContent = uiText(node.dataset.i18n);
+  });
+  $$("[data-i18n-aria-label]").forEach((node) => {
+    node.setAttribute("aria-label", uiText(node.dataset.i18nAriaLabel));
+  });
+  $$("[data-language-option]").forEach((button) => {
+    const isActive = button.dataset.languageOption === currentLanguage;
+    button.classList.toggle("is-active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
+  });
+  const toggle = $('[data-reel-action="toggle"]');
+  if (toggle) toggle.textContent = isReelPaused() ? uiText("resume") : uiText("pause");
 }
 
 function allProjects() {
@@ -285,7 +564,7 @@ function videoPosterMarkup(item, className = "video-poster") {
   return `
     <button class="${className}${isPending ? " is-pending" : ""}" ${isPending ? "disabled aria-disabled=\"true\"" : `data-load-video="${escapeHtml(item.id)}"`}>
       ${imageMarkup(item, "video-poster-image")}
-      <span class="inline-play">${isPending ? "YouTube pendiente" : "Play"}</span>
+      <span class="inline-play">${isPending ? uiText("youtubePending") : "Play"}</span>
     </button>
   `;
 }
@@ -318,7 +597,7 @@ function youtubeEmbedMarkup(piece) {
   fallback.href = piece.youtubeUrl;
   fallback.target = "_blank";
   fallback.rel = "noopener";
-  fallback.textContent = "Abrir en YouTube";
+  fallback.textContent = uiText("openYoutube");
 
   wrapper.append(iframe, fallback);
   return wrapper;
@@ -329,9 +608,9 @@ function mediaMarkup(item, className = "media") {
 }
 
 function projectType(project) {
-  if (project.kind === "gallery") return project.title.toLowerCase().includes("storyboard") ? "Storyboard" : "Galería";
-  if (project.pieces.length > 1) return `${project.pieces.length} videos`;
-  return project.main.type === "video" ? "Video" : "Imagen";
+  if (project.kind === "gallery") return project.title.toLowerCase().includes("storyboard") ? uiText("storyboard") : uiText("gallery");
+  if (project.pieces.length > 1) return `${project.pieces.length} ${uiText("videos")}`;
+  return project.main.type === "video" ? uiText("video") : uiText("image");
 }
 
 function projectFilterIds(project) {
@@ -339,9 +618,9 @@ function projectFilterIds(project) {
 }
 
 function projectSectionLabel(section) {
-  if (section.slug === "edicion-generacion-ia") return "Edición + Generación";
-  if (section.slug === "generacion-imagen-video-ia") return "Generación Imagen y Video IA";
-  return section.kicker;
+  if (section.slug === "edicion-generacion-ia") return translateSectionLabel("Edición + Generación");
+  if (section.slug === "generacion-imagen-video-ia") return translateSectionLabel("Generación Imagen y Video IA");
+  return translateSectionLabel(section.kicker);
 }
 
 function projectRole(project) {
@@ -380,12 +659,12 @@ function roleIcon(role) {
 function projectRoleMarkup(project) {
   return `
     <div class="drawer-role">
-      <span class="drawer-role-label">Participación</span>
+      <span class="drawer-role-label">${escapeHtml(uiText("roleLabel"))}</span>
       <div class="drawer-role-list">
         ${roleItems(project).map((role) => `
           <span class="drawer-role-chip">
             <span class="drawer-role-icon" aria-hidden="true">${escapeHtml(roleIcon(role))}</span>
-            <span>${escapeHtml(role)}</span>
+            <span>${escapeHtml(translateRole(role))}</span>
           </span>
         `).join("")}
       </div>
@@ -398,14 +677,18 @@ function projectBrief(project) {
 }
 
 function pieceCountLabel(project) {
-  if (project.kind === "gallery") return `${project.pieces.length} imágenes`;
-  return project.pieces.length > 1 ? `${project.pieces.length} piezas` : "Pieza única";
+  if (project.kind === "gallery") return `${project.pieces.length} ${uiText("images")}`;
+  return project.pieces.length > 1 ? `${project.pieces.length} ${uiText("pieces")}` : uiText("singlePiece");
 }
 
 function pieceStatusLabel(piece) {
   if (piece.provider === "youtube") return "YouTube";
-  if (piece.provider === "pending-youtube") return "YouTube pendiente";
+  if (piece.provider === "pending-youtube") return uiText("youtubePending");
   return `${escapeHtml(piece.extension)} · ${piece.sizeMb} MB`;
+}
+
+function viewPiecesLabel(count) {
+  return currentLanguage === "en" ? `View ${count} pieces` : `Ver ${count} piezas`;
 }
 
 function filteredProjects() {
@@ -439,7 +722,7 @@ function renderHeroMontage() {
     </button>
   `).join("");
   montage.innerHTML = `
-    <div class="montage-viewport" aria-label="Proyectos destacados">
+    <div class="montage-viewport" aria-label="${escapeHtml(uiText("selectedProjects"))}">
       <div class="montage-strip">
         <div class="montage-set">${cards}</div>
         <div class="montage-set" aria-hidden="true">${cards}</div>
@@ -447,7 +730,7 @@ function renderHeroMontage() {
     </div>
   `;
   const toggle = $('[data-reel-action="toggle"]');
-  if (toggle) toggle.textContent = reelState.paused ? "Reanudar" : "Pausar";
+  if (toggle) toggle.textContent = isReelPaused() ? uiText("resume") : uiText("pause");
 }
 
 function moveReel(direction) {
@@ -585,7 +868,7 @@ function renderWorkFilters() {
   if (!root) return;
   root.innerHTML = FILTERS.filter((filter) => !filter.hidden).map((filter) => `
     <button class="filter-chip${filter.id === activeFilter ? " is-active" : ""}" data-filter="${filter.id}">
-      ${escapeHtml(filter.label)}
+      ${escapeHtml(translateFilterLabel(filter))}
     </button>
   `).join("");
 }
@@ -600,7 +883,7 @@ function renderWorkGrid() {
       <span class="work-thumb">
         ${imageMarkup(project.main, "work-image")}
         ${brandLogoMarkup(project)}
-        <span class="work-hover-label">Ver detalle</span>
+        <span class="work-hover-label">${escapeHtml(uiText("viewDetails"))}</span>
       </span>
       <span class="work-card-copy">
         <span class="work-meta">${escapeHtml(projectSectionLabel(project.section))} · ${escapeHtml(projectType(project))}</span>
@@ -614,7 +897,7 @@ function renderWorkGrid() {
     grid.insertAdjacentHTML("afterend", `
       <div class="work-toggle" id="workToggle">
         <button class="button secondary" data-toggle-work>
-          ${showAllProjects ? "Ver menos" : `Ver todos los proyectos (${projects.length})`}
+          ${showAllProjects ? uiText("showLess") : `${uiText("viewAllProjects")} (${projects.length})`}
         </button>
       </div>
     `);
@@ -646,8 +929,8 @@ function renderLegacyHomeSections() {
         <div class="section-thumb">${imageMarkup(visualProject.main, "section-media")}</div>
         <div class="section-card-copy">
           <p class="eyebrow">${escapeHtml(projectSectionLabel(section))}</p>
-          <h3>${escapeHtml(section.title)}</h3>
-          <span>${section.projects.length} proyectos</span>
+          <h3>${escapeHtml(projectSectionLabel(section))}</h3>
+          <span>${section.projects.length} ${escapeHtml(uiText("projects"))}</span>
         </div>
       </a>
     `;
@@ -659,15 +942,15 @@ function galleryProjectCard(project, section) {
     <article class="project-card gallery-project reveal" style="--accent:${section.accent}">
       <a class="project-cover" href="${escapeHtml(project.galleryHref)}">
         ${imageMarkup(project.main, "project-media")}
-        <span class="play-badge">Abrir galeria</span>
+        <span class="play-badge">${escapeHtml(uiText("openGallery"))}</span>
       </a>
       <div class="project-content">
         <p class="eyebrow">${escapeHtml(projectType(project))}</p>
         <h2>${escapeHtml(project.title)}</h2>
-        <p>${escapeHtml(project.description)}</p>
+        <p>${escapeHtml(translateProjectBrief(project))}</p>
         <div class="project-actions">
-          <a class="text-button" href="${escapeHtml(project.galleryHref)}">Ver grilla</a>
-          <span class="micro-meta">${project.pieces.length} imágenes</span>
+          <a class="text-button" href="${escapeHtml(project.galleryHref)}">${escapeHtml(uiText("viewGrid"))}</a>
+          <span class="micro-meta">${project.pieces.length} ${escapeHtml(uiText("images"))}</span>
         </div>
       </div>
     </article>
@@ -680,7 +963,7 @@ function videoProjectCard(project, section) {
     <li class="piece-row video-piece">
       <div class="piece-video-wrap">${videoPosterMarkup(piece, "piece-video-poster")}</div>
       <div class="piece-copy">
-        <strong>${escapeHtml(piece.title)}</strong>
+        <strong>${escapeHtml(translatePieceTitle(piece.title))}</strong>
         <span>${pieceStatusLabel(piece)}</span>
       </div>
     </li>
@@ -692,9 +975,9 @@ function videoProjectCard(project, section) {
       <div class="project-content">
         <p class="eyebrow">${escapeHtml(projectType(project))}</p>
         <h2>${escapeHtml(project.title)}</h2>
-        <p>${escapeHtml(project.description)}</p>
+        <p>${escapeHtml(translateProjectBrief(project))}</p>
         <div class="project-actions">
-          ${hasMany ? `<button class="text-button muted" data-toggle-project>Ver ${project.pieces.length} piezas</button>` : `<span class="micro-meta">Pieza principal</span>`}
+          ${hasMany ? `<button class="text-button muted" data-toggle-project>${escapeHtml(viewPiecesLabel(project.pieces.length))}</button>` : `<span class="micro-meta">${escapeHtml(uiText("mainPiece"))}</span>`}
         </div>
       </div>
       ${hasMany ? `<div class="pieces-panel" hidden><ul>${pieces}</ul></div>` : ""}
@@ -715,11 +998,11 @@ function renderSectionPage() {
   $("#sectionHero").innerHTML = `
     <div>
       <p class="eyebrow">${escapeHtml(section.kicker)}</p>
-      <h1>${escapeHtml(section.title)}</h1>
+      <h1>${escapeHtml(projectSectionLabel(section))}</h1>
     </div>
     <p>${escapeHtml(section.description)}</p>
   `;
-  $("#projectCount").textContent = `${section.projects.length} proyectos`;
+  $("#projectCount").textContent = `${section.projects.length} ${uiText("projects")}`;
   $("#projectsGrid").innerHTML = section.projects.map((project) => projectCard(project, section)).join("");
 }
 
@@ -734,7 +1017,7 @@ function renderGalleryPage() {
       <p class="eyebrow">Galería</p>
       <h1>${escapeHtml(project.title)}</h1>
     </div>
-    <p>${escapeHtml(project.description)} ${project.pieces.length} imágenes.</p>
+    <p>${escapeHtml(translateProjectBrief(project))} ${project.pieces.length} ${uiText("images")}.</p>
   `;
   renderGallery();
 }
@@ -762,7 +1045,7 @@ function galleryGridMarkup(project, indexAttribute) {
       ${project.pieces.map((piece, pieceIndex) => `
         <button class="gallery-tile reveal is-visible" ${indexAttribute}="${pieceIndex}">
           ${imageMarkup(piece, "gallery-image")}
-          <span>${escapeHtml(piece.title)}</span>
+          <span>${escapeHtml(translatePieceTitle(piece.title))}</span>
         </button>
       `).join("")}
     </div>
@@ -772,16 +1055,16 @@ function galleryGridMarkup(project, indexAttribute) {
 function carouselMarkup(project, piece, index, prefix = "") {
   return `
     <div class="carousel-view" data-carousel-scope="${prefix ? "drawer" : "page"}">
-      <button class="carousel-nav carousel-nav-prev" data-${prefix}carousel-prev aria-label="Imagen anterior">‹</button>
+      <button class="carousel-nav carousel-nav-prev" data-${prefix}carousel-prev aria-label="${escapeHtml(uiText("previousProject"))}">‹</button>
       <figure class="carousel-frame">
         ${imageFullMarkup(piece, "carousel-image")}
         <figcaption>
-          <span>${escapeHtml(piece.title)}</span>
+          <span>${escapeHtml(translatePieceTitle(piece.title))}</span>
           <span>${index + 1} / ${project.pieces.length}</span>
         </figcaption>
       </figure>
-      <button class="carousel-nav carousel-nav-next" data-${prefix}carousel-next aria-label="Imagen siguiente">›</button>
-      <button class="carousel-fullscreen" data-carousel-fullscreen>Pantalla completa</button>
+      <button class="carousel-nav carousel-nav-next" data-${prefix}carousel-next aria-label="${escapeHtml(uiText("nextProject"))}">›</button>
+      <button class="carousel-fullscreen" data-carousel-fullscreen>${escapeHtml(uiText("fullscreen"))}</button>
     </div>
   `;
 }
@@ -790,7 +1073,7 @@ function closeCarouselFullscreen() {
   $(".carousel-view.is-fallback-fullscreen")?.classList.remove("is-fallback-fullscreen");
   $("#projectDrawer")?.classList.remove("is-gallery-fullscreen");
   const drawerFullscreen = $("#projectDrawer [data-carousel-fullscreen]");
-  if (drawerFullscreen) drawerFullscreen.textContent = "Pantalla completa";
+  if (drawerFullscreen) drawerFullscreen.textContent = uiText("fullscreen");
   if (document.fullscreenElement && document.exitFullscreen) {
     document.exitFullscreen().catch(() => {});
   } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
@@ -844,7 +1127,7 @@ function renderProjectDrawer() {
         <div class="drawer-media" id="drawerMedia">
           ${isGallery ? drawerGalleryFeaturedMarkup() : drawerVideoMarkup(project, drawerState.piece)}
         </div>
-        <p class="drawer-brief drawer-brief-below">${escapeHtml(projectBrief(project))}</p>
+        <p class="drawer-brief drawer-brief-below">${escapeHtml(translateProjectBrief(project))}</p>
         <div class="drawer-related">
           ${isGallery ? drawerGalleryMarkup() : project.pieces.length > 1 ? drawerPieceListMarkup(project) : ""}
         </div>
@@ -910,19 +1193,19 @@ function drawerVideoMarkup(project, piece) {
       ${videoPosterMarkup(piece, "drawer-video-poster")}
     </div>
     <div class="drawer-piece-meta">
-      <strong>${escapeHtml(piece.title)}</strong>
-      <span>${piece.provider === "pending-youtube" ? "Video pendiente de link de YouTube" : escapeHtml(pieceCountLabel(project))}</span>
+      <strong>${escapeHtml(translatePieceTitle(piece.title))}</strong>
+      <span>${piece.provider === "pending-youtube" ? escapeHtml(uiText("pendingYoutubeLink")) : escapeHtml(pieceCountLabel(project))}</span>
     </div>
   `;
 }
 
 function drawerPieceListMarkup(project) {
   return `
-    <div class="drawer-pieces" aria-label="Piezas del proyecto">
+    <div class="drawer-pieces" aria-label="${escapeHtml(uiText("pieces"))}">
       ${project.pieces.map((piece) => `
         <button class="drawer-piece${piece.id === drawerState.piece.id ? " is-active" : ""}" data-select-piece="${escapeHtml(piece.id)}">
           ${imageMarkup(piece, "drawer-piece-image")}
-          <span>${escapeHtml(piece.title)}</span>
+          <span>${escapeHtml(translatePieceTitle(piece.title))}</span>
         </button>
       `).join("")}
     </div>
@@ -934,17 +1217,17 @@ function drawerGalleryFeaturedMarkup() {
   const piece = project.pieces[galleryIndex] || project.main;
   return `
     <div class="drawer-carousel" data-carousel-scope="drawer">
-      <button class="carousel-nav carousel-nav-prev" data-drawer-carousel-prev aria-label="Imagen anterior">‹</button>
+      <button class="carousel-nav carousel-nav-prev" data-drawer-carousel-prev aria-label="${escapeHtml(uiText("previousProject"))}">‹</button>
       <figure class="carousel-frame">
         ${imageFullMarkup(piece, "carousel-image")}
         <figcaption>
-          <span>${escapeHtml(piece.title)}</span>
+          <span>${escapeHtml(translatePieceTitle(piece.title))}</span>
           <span>${galleryIndex + 1} / ${project.pieces.length}</span>
         </figcaption>
       </figure>
-      <button class="carousel-nav carousel-nav-next" data-drawer-carousel-next aria-label="Imagen siguiente">›</button>
-      <button class="gallery-fullscreen-close" data-gallery-fullscreen-close aria-label="Salir de pantalla completa">×</button>
-      <button class="carousel-fullscreen" data-carousel-fullscreen>Pantalla completa</button>
+      <button class="carousel-nav carousel-nav-next" data-drawer-carousel-next aria-label="${escapeHtml(uiText("nextProject"))}">›</button>
+      <button class="gallery-fullscreen-close" data-gallery-fullscreen-close aria-label="${escapeHtml(uiText("exitFullscreen"))}">×</button>
+      <button class="carousel-fullscreen" data-carousel-fullscreen>${escapeHtml(uiText("fullscreen"))}</button>
     </div>
   `;
 }
@@ -954,9 +1237,9 @@ function drawerGalleryMarkup() {
   return `
     <div class="drawer-thumb-strip" aria-label="Miniaturas de la galeria">
       ${project.pieces.map((piece, pieceIndex) => `
-        <button class="drawer-thumb${pieceIndex === galleryIndex ? " is-active" : ""}" data-drawer-gallery-index="${pieceIndex}" aria-label="Ver ${escapeHtml(piece.title)}">
+        <button class="drawer-thumb${pieceIndex === galleryIndex ? " is-active" : ""}" data-drawer-gallery-index="${pieceIndex}" aria-label="${escapeHtml(uiText("viewDetails"))}: ${escapeHtml(translatePieceTitle(piece.title))}">
           ${imageMarkup(piece, "drawer-thumb-image")}
-          <span>${escapeHtml(piece.title)}</span>
+          <span>${escapeHtml(translatePieceTitle(piece.title))}</span>
         </button>
       `).join("")}
     </div>
@@ -979,10 +1262,10 @@ function setDrawerGalleryIndex(index) {
   image.src = piece.full || piece.original || piece.preview || "";
   image.alt = piece.title;
   image.onload = syncDrawerRelatedHeight;
-  title.textContent = piece.title;
+  title.textContent = translatePieceTitle(piece.title);
   count.textContent = `${drawerState.galleryIndex + 1} / ${project.pieces.length}`;
   if (fullscreen && $("#projectDrawer")?.classList.contains("is-gallery-fullscreen")) {
-    fullscreen.textContent = "Salir de pantalla completa";
+    fullscreen.textContent = uiText("exitFullscreen");
   }
   $$(".drawer-thumb").forEach((thumb) => {
     thumb.classList.toggle("is-active", Number(thumb.dataset.drawerGalleryIndex) === drawerState.galleryIndex);
@@ -1000,6 +1283,20 @@ function setPageGalleryIndex(index) {
   if (!project?.pieces?.length) return;
   galleryState.index = (index + project.pieces.length) % project.pieces.length;
   renderGallery();
+}
+
+function setLanguage(language) {
+  if (!["es", "en"].includes(language) || currentLanguage === language) return;
+  currentLanguage = language;
+  localStorage.setItem(LANGUAGE_STORAGE_KEY, currentLanguage);
+  applyStaticTranslations();
+  renderHome();
+  renderSectionPage();
+  renderGalleryPage();
+  if ($("#projectDrawer")?.classList.contains("is-open")) renderProjectDrawer();
+  applyStaticTranslations();
+  setupInfiniteReel();
+  syncDrawerRelatedHeight();
 }
 
 function bindInteractions() {
@@ -1057,8 +1354,14 @@ function bindInteractions() {
         if (reelState.manualPaused) resumeHeroSlider("manual");
         else pauseHeroSlider("manual");
         const toggle = $('[data-reel-action="toggle"]');
-        if (toggle) toggle.textContent = reelState.manualPaused ? "Reanudar" : "Pausar";
+        if (toggle) toggle.textContent = reelState.manualPaused ? uiText("resume") : uiText("pause");
       }
+      return;
+    }
+
+    const languageButton = event.target.closest("[data-language-option]");
+    if (languageButton) {
+      setLanguage(languageButton.dataset.languageOption);
       return;
     }
 
@@ -1166,7 +1469,7 @@ function bindInteractions() {
       const isHidden = panel.hasAttribute("hidden");
       panel.toggleAttribute("hidden", !isHidden);
       card.classList.toggle("is-open", isHidden);
-      toggle.textContent = isHidden ? "Ocultar piezas" : `Ver ${$$(".piece-row", panel).length} piezas`;
+      toggle.textContent = isHidden ? uiText("hidePieces") : viewPiecesLabel($$(".piece-row", panel).length);
       return;
     }
 
@@ -1199,7 +1502,7 @@ function bindInteractions() {
     if (drawerGalleryFrame && drawerState.project?.kind === "gallery" && Date.now() > carouselSwipeSuppressedUntil) {
       $("#projectDrawer")?.classList.add("is-gallery-fullscreen");
       const fullscreen = $("#projectDrawer [data-carousel-fullscreen]");
-      if (fullscreen) fullscreen.textContent = "Salir de pantalla completa";
+      if (fullscreen) fullscreen.textContent = uiText("exitFullscreen");
       return;
     }
 
@@ -1207,7 +1510,7 @@ function bindInteractions() {
       const drawer = $("#projectDrawer");
       if (drawer?.classList.contains("is-open") && drawerState.project?.kind === "gallery") {
         const isFullscreen = drawer.classList.toggle("is-gallery-fullscreen");
-        event.target.textContent = isFullscreen ? "Salir de pantalla completa" : "Pantalla completa";
+        event.target.textContent = isFullscreen ? uiText("exitFullscreen") : uiText("fullscreen");
         return;
       }
       const view = event.target.closest(".carousel-view") || $(".carousel-view");
@@ -1309,12 +1612,14 @@ function bindInteractions() {
 
 function init() {
   if (!DATA) return;
+  applyStaticTranslations();
   if (document.body.dataset.page === "home" && !window.location.hash) {
     window.scrollTo(0, 0);
   }
   renderHome();
   renderSectionPage();
   renderGalleryPage();
+  applyStaticTranslations();
   bindInteractions();
   initGsapMotion();
   window.addEventListener("load", () => {

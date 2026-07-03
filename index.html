@@ -6,30 +6,36 @@
     <title>Ivan Churba | Portfolio Audiovisual V2</title>
     <meta name="description" content="Portfolio audiovisual de Ivan Churba: edición, generación audiovisual, producción, postproducción, sonido y contenido para marcas.">
     <meta name="robots" content="noindex, nofollow">
-    <link rel="stylesheet" href="styles.css?v=20260703-gallery-slider-06">
+    <link rel="stylesheet" href="styles.css?v=20260703-lang-switch-01">
   </head>
   <body data-page="home">
     <header class="site-header home-header">
       <a class="brand" href="index.html" aria-label="Inicio">
         <span>Ivan Churba</span>
-        <small>Portfolio audiovisual</small>
+        <small data-i18n="brandSubtitle">Portfolio audiovisual</small>
       </a>
       <nav class="top-nav" aria-label="Navegacion principal">
-        <a href="#work">Proyectos</a>
-        <a href="#contacto">Contacto</a>
+        <a href="#work" data-i18n="navProjects">Proyectos</a>
+        <a href="#contacto" data-i18n="navContact">Contacto</a>
       </nav>
-      <a class="mail-link" href="mailto:ivan.churba@gmail.com">ivan.churba@gmail.com</a>
+      <div class="header-actions">
+        <div class="language-switch" aria-label="Cambiar idioma">
+          <button type="button" data-language-option="es" aria-pressed="true">ES</button>
+          <button type="button" data-language-option="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="mail-link" href="mailto:ivan.churba@gmail.com">ivan.churba@gmail.com</a>
+      </div>
     </header>
 
     <main>
       <section class="home-hero">
         <div class="hero-copy reveal">
-          <p class="eyebrow">Portfolio audiovisual</p>
+          <p class="eyebrow" data-i18n="heroEyebrow">Portfolio audiovisual</p>
           <h1>Ivan Churba</h1>
-          <p class="hero-lead">Edición, generación audiovisual, producción, postproducción y sonido para piezas de marca, campañas y contenidos digitales.</p>
+          <p class="hero-lead" data-i18n="heroLead">Edición, generación audiovisual, producción, postproducción y sonido para piezas de marca, campañas y contenidos digitales.</p>
           <div class="hero-actions">
-            <a class="button primary" href="#work">Ver proyectos</a>
-            <a class="button secondary" href="mailto:ivan.churba@gmail.com">Contacto</a>
+            <a class="button primary" href="#work" data-i18n="viewProjects">Ver proyectos</a>
+            <a class="button secondary" href="mailto:ivan.churba@gmail.com" data-i18n="contact">Contacto</a>
           </div>
         </div>
 
@@ -141,13 +147,13 @@
             </div>
           </div>
           <div class="montage-caption">
-            <span>Reel interactivo</span>
-            <strong>Elegí una pieza</strong>
+            <span data-i18n="interactiveReel">Reel interactivo</span>
+            <strong data-i18n="choosePiece">Elegí una pieza</strong>
           </div>
           <div class="reel-control-bar" aria-label="Controles de reel">
-            <button class="reel-control reel-control-icon" type="button" data-reel-action="prev" aria-label="Proyecto anterior">‹</button>
+            <button class="reel-control reel-control-icon" type="button" data-reel-action="prev" aria-label="Proyecto anterior" data-i18n-aria-label="previousProject">‹</button>
             <button class="reel-control reel-control-toggle" type="button" data-reel-action="toggle">Pausar</button>
-            <button class="reel-control reel-control-icon" type="button" data-reel-action="next" aria-label="Proyecto siguiente">›</button>
+            <button class="reel-control reel-control-icon" type="button" data-reel-action="next" aria-label="Proyecto siguiente" data-i18n-aria-label="nextProject">›</button>
           </div>
         </div>
       </section>
@@ -156,9 +162,9 @@
         <div class="work-heading reveal">
           <div>
             <p class="eyebrow">Work</p>
-            <h2>Proyectos seleccionados</h2>
+            <h2 data-i18n="selectedProjects">Proyectos seleccionados</h2>
           </div>
-          <p>Una selección de trabajos de edición, generación, imagen, postproducción y piezas audiovisuales para marcas.</p>
+          <p data-i18n="workIntro">Una selección de trabajos de edición, generación, imagen, postproducción y piezas audiovisuales para marcas.</p>
         </div>
 
         <div class="work-filters reveal" id="workFilters" aria-label="Filtros de proyectos"></div>
@@ -167,26 +173,26 @@
 
       <section class="contact-section reveal" id="contacto">
         <div class="contact-copy">
-          <p class="eyebrow">Contacto</p>
-          <h2>Hablemos de tu próximo proyecto.</h2>
-          <p>Consultas por piezas audiovisuales, edición, generación audiovisual, producción o sonido directo.</p>
+          <p class="eyebrow" data-i18n="contactEyebrow">Contacto</p>
+          <h2 data-i18n="contactTitle">Hablemos de tu próximo proyecto.</h2>
+          <p data-i18n="contactText">Consultas por piezas audiovisuales, edición, generación audiovisual, producción o sonido directo.</p>
         </div>
         <div class="contact-actions" aria-label="Datos de contacto">
           <a class="contact-mail" href="mailto:ivan.churba@gmail.com">ivan.churba@gmail.com</a>
-          <a class="contact-button" href="mailto:ivan.churba@gmail.com">Escribir mail</a>
+          <a class="contact-button" href="mailto:ivan.churba@gmail.com" data-i18n="writeEmail">Escribir mail</a>
         </div>
       </section>
     </main>
 
     <aside class="project-drawer" id="projectDrawer" aria-hidden="true">
-      <button class="drawer-scrim" data-close-project aria-label="Cerrar detalle"></button>
+      <button class="drawer-scrim" data-close-project aria-label="Cerrar detalle" data-i18n-aria-label="close"></button>
       <section class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
-        <button class="drawer-close" data-close-project aria-label="Cerrar">Cerrar</button>
+        <button class="drawer-close" data-close-project aria-label="Cerrar" data-i18n="close" data-i18n-aria-label="close">Cerrar</button>
         <div class="drawer-body" id="drawerBody"></div>
       </section>
     </aside>
 
-    <script src="data/site-data.js?v=20260703-gallery-slider-06"></script>
-    <script src="app.js?v=20260703-gallery-slider-06"></script>
+    <script src="data/site-data.js?v=20260703-lang-switch-01"></script>
+    <script src="app.js?v=20260703-lang-switch-01"></script>
   </body>
 </html>
