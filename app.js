@@ -520,11 +520,25 @@ function slug(value) {
 }
 
 function trackEvent(path, title) {
-  if (!window.goatcounter || typeof window.goatcounter.count !== "function") return;
-  window.goatcounter.count({
-    path: `/event/${path}`,
-    title,
-    event: true,
+  if (!window.umami || typeof window.umami.track !== "function") return;
+  const eventGroup = path.split("/")[0];
+  const eventNames = {
+    "project-open": "Project open",
+    filter: "Filter click",
+    language: "Language change",
+    contact: "Contact click",
+    "video-play": "Video play",
+    "piece-select": "Piece select",
+    "gallery-image": "Gallery image",
+    "gallery-nav": "Gallery navigation",
+    "gallery-fullscreen": "Gallery fullscreen",
+    reel: "Reel interaction",
+    work: "Work grid interaction",
+  };
+  window.umami.track(eventNames[eventGroup] || "Portfolio interaction", {
+    action: path,
+    label: title,
+    language: currentLanguage,
   });
 }
 
