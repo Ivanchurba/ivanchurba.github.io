@@ -540,6 +540,15 @@ function trackEvent(path, title) {
     label: title,
     language: currentLanguage,
   });
+  if (eventGroup === "project-open") {
+    const projectSlug = path.replace("project-open/", "");
+    const projectTitle = title.replace(/^Project open:\s*/, "").replace(/\s+\([^)]+\)$/, "");
+    window.umami.track((props) => ({
+      ...props,
+      url: `/projects/${projectSlug}`,
+      title: projectTitle,
+    }));
+  }
 }
 
 function normalizeText(value) {
