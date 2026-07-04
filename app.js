@@ -188,7 +188,7 @@ let currentLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY) === "en" ? "en"
 
 const UI_TRANSLATIONS = {
   es: {
-    documentTitle: "Ivan Churba | Portfolio Audiovisual V2",
+    documentTitle: "Ivan Churba | Portfolio Audiovisual",
     metaDescription: "Portfolio audiovisual de Ivan Churba: edición, generación audiovisual, producción, postproducción, sonido y contenido para marcas.",
     brandSubtitle: "Portfolio audiovisual",
     navProjects: "Proyectos",
