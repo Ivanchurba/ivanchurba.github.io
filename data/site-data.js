@@ -14,6 +14,83 @@ window.PORTFOLIO_DATA = {
       "slug": "edicion-generacion-ia",
       "projects": [
         {
+          "title": "Kit Merienda Chocolinas Rellenas",
+          "description": "Spot desarrollado para comunicar el lanzamiento del Kit Merienda de Chocolinas Rellenas en redes sociales, con foco en presentación de producto, ritmo publicitario e impacto visual.",
+          "kind": "video",
+          "galleryHref": "",
+          "mainId": "edicion-generacion-ia-kit-merienda-chocolinas-rellenas",
+          "main": {
+            "id": "edicion-generacion-ia-kit-merienda-chocolinas-rellenas",
+            "title": "Pieza principal",
+            "type": "video",
+            "preview": "assets/posters/custom-thumbnails/chocolinas-kit-merienda.webp",
+            "original": "https://youtu.be/T3QEhX0gp4s",
+            "full": "https://youtu.be/T3QEhX0gp4s",
+            "extension": "MP4",
+            "provider": "youtube",
+            "youtubeId": "T3QEhX0gp4s",
+            "youtubeUrl": "https://youtu.be/T3QEhX0gp4s",
+            "embedUrl": "https://www.youtube.com/embed/T3QEhX0gp4s"
+          },
+          "pieces": [
+            {
+              "id": "edicion-generacion-ia-kit-merienda-chocolinas-rellenas",
+              "title": "Pieza principal",
+              "type": "video",
+              "preview": "assets/posters/custom-thumbnails/chocolinas-kit-merienda.webp",
+              "original": "https://youtu.be/T3QEhX0gp4s",
+              "full": "https://youtu.be/T3QEhX0gp4s",
+              "extension": "MP4",
+              "provider": "youtube",
+              "youtubeId": "T3QEhX0gp4s",
+              "youtubeUrl": "https://youtu.be/T3QEhX0gp4s",
+              "embedUrl": "https://www.youtube.com/embed/T3QEhX0gp4s"
+            }
+          ],
+          "brandLogo": "assets/logos/chocolinas.png",
+          "brandLogoAnimation": "spotlight",
+          "brandLogoTreatment": "white",
+          "brandLogoScale": "medium"
+        },
+        {
+          "title": "Rocklets Pasta Maní",
+          "description": "Spot desarrollado para comunicar el lanzamiento de Rocklets Pasta Maní en redes sociales, con foco en presentación de producto, ritmo publicitario e impacto visual.",
+          "kind": "video",
+          "galleryHref": "",
+          "mainId": "edicion-generacion-ia-rocklets-pasta-mani",
+          "main": {
+            "id": "edicion-generacion-ia-rocklets-pasta-mani",
+            "title": "Pieza principal",
+            "type": "video",
+            "preview": "assets/posters/custom-thumbnails/rocklets-pasta-mani.webp",
+            "original": "https://youtu.be/O1rY1JRfwgA",
+            "full": "https://youtu.be/O1rY1JRfwgA",
+            "extension": "MP4",
+            "provider": "youtube",
+            "youtubeId": "O1rY1JRfwgA",
+            "youtubeUrl": "https://youtu.be/O1rY1JRfwgA",
+            "embedUrl": "https://www.youtube.com/embed/O1rY1JRfwgA"
+          },
+          "pieces": [
+            {
+              "id": "edicion-generacion-ia-rocklets-pasta-mani",
+              "title": "Pieza principal",
+              "type": "video",
+              "preview": "assets/posters/custom-thumbnails/rocklets-pasta-mani.webp",
+              "original": "https://youtu.be/O1rY1JRfwgA",
+              "full": "https://youtu.be/O1rY1JRfwgA",
+              "extension": "MP4",
+              "provider": "youtube",
+              "youtubeId": "O1rY1JRfwgA",
+              "youtubeUrl": "https://youtu.be/O1rY1JRfwgA",
+              "embedUrl": "https://www.youtube.com/embed/O1rY1JRfwgA"
+            }
+          ],
+          "brandLogo": "assets/logos/arcor.png",
+          "brandLogoAnimation": "spotlight",
+          "brandLogoScale": "medium"
+        },
+        {
           "title": "Alfajor GOAT",
           "description": "Pieza audiovisual para comunicar el lanzamiento de Alfajor GOAT, nuevo producto de Arcor, con foco en presentación de producto, ritmo publicitario e impacto visual.",
           "kind": "video",

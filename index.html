@@ -7,9 +7,10 @@
     <meta name="description" content="Portfolio audiovisual de Ivan Churba: edición, generación audiovisual, producción, postproducción, sonido y contenido para marcas.">
     <meta name="robots" content="noindex, nofollow">
     <script defer src="https://cloud.umami.is/script.js" data-website-id="95a8545b-dbb8-42f9-94dc-9218c7c86d0f"></script>
-    <link rel="stylesheet" href="styles.css?v=20260703-lang-switch-01">
+    <link rel="stylesheet" href="styles.css?v=20260916-release">
   </head>
   <body data-page="home">
+    <a class="skip-link" href="#work" data-i18n="skipWork">Saltar a proyectos</a>
     <header class="site-header home-header">
       <a class="brand" href="index.html" aria-label="Inicio">
         <span>Ivan Churba</span>
@@ -169,6 +170,7 @@
         </div>
 
         <div class="work-filters reveal" id="workFilters" aria-label="Filtros de proyectos"></div>
+        <p class="work-status" id="workStatus" role="status" aria-live="polite"></p>
         <div class="work-grid" id="workGrid"></div>
       </section>
 
@@ -186,14 +188,14 @@
     </main>
 
     <aside class="project-drawer" id="projectDrawer" aria-hidden="true">
-      <button class="drawer-scrim" data-close-project aria-label="Cerrar detalle" data-i18n-aria-label="close"></button>
+      <button tabindex="-1" class="drawer-scrim" data-close-project aria-label="Cerrar detalle" data-i18n-aria-label="close"></button>
       <section class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
         <button class="drawer-close" data-close-project aria-label="Cerrar" data-i18n="close" data-i18n-aria-label="close">Cerrar</button>
         <div class="drawer-body" id="drawerBody"></div>
       </section>
     </aside>
 
-    <script src="data/site-data.js?v=20260703-lang-switch-01"></script>
-    <script src="app.js?v=20260703-umami-project-pages-01"></script>
+    <script src="data/site-data.js?v=20260916-release"></script>
+    <script src="app.js?v=20260916-carousel-fix"></script>
   </body>
 </html>

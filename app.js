@@ -5,6 +5,7 @@ const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
 let galleryState = { project: null, index: 0, mode: "grid" };
 let drawerState = { project: null, piece: null, galleryIndex: 0, galleryMode: "carousel" };
+let drawerReturnFocus = null;
 let activeFilter = "all";
 let showAllProjects = false;
 let reelState = { active: 0, paused: false, manualPaused: false, hoverPaused: false, timer: null, resumeTimer: null, loopWidth: 0, loopReady: false };
@@ -19,12 +20,14 @@ if ("scrollRestoration" in window.history) {
 
 const FILTERS = [
   { id: "all", label: "Todos" },
-  { id: "edicion-generacion-ia", label: "Edición + Generación" },
-  { id: "generacion-imagen-video-ia", label: "Generación Imagen y Video IA" },
+  { id: "edicion-generacion-ia", label: "Edición + IA" },
+  { id: "generacion-imagen-video-ia", label: "Imagen y video IA" },
   { id: "producciones", label: "Producciones" },
 ];
 
 const PROJECT_PRIORITY = [
+  "Kit Merienda Chocolinas Rellenas",
+  "Rocklets Pasta Maní",
   "Bon o Bon Supreme",
   "Cofler Extra",
   "BNA Mundial",
@@ -69,6 +72,14 @@ const HOME_REEL_PROJECTS = [
 ];
 
 const PROJECT_DETAILS = {
+  "Kit Merienda Chocolinas Rellenas": {
+    role: "Edición, generación de imágenes y video IA",
+    brief: "Spot desarrollado para comunicar el lanzamiento del Kit Merienda de Chocolinas Rellenas en redes sociales, con foco en presentación de producto, ritmo publicitario e impacto visual.",
+  },
+  "Rocklets Pasta Maní": {
+    role: "Edición, generación de imágenes y video IA",
+    brief: "Spot desarrollado para comunicar el lanzamiento de Rocklets Pasta Maní en redes sociales, con foco en presentación de producto, ritmo publicitario e impacto visual.",
+  },
   "Alfajor GOAT": {
     role: "Edición, generación de imágenes y video IA",
     brief: "Pieza audiovisual para comunicar el lanzamiento de Alfajor GOAT, nuevo producto de Arcor, con foco en presentación de producto, ritmo publicitario e impacto visual.",
@@ -191,6 +202,9 @@ const UI_TRANSLATIONS = {
     documentTitle: "Ivan Churba | Portfolio Audiovisual",
     metaDescription: "Portfolio audiovisual de Ivan Churba: edición, generación audiovisual, producción, postproducción, sonido y contenido para marcas.",
     brandSubtitle: "Portfolio audiovisual",
+    skipWork: "Saltar a proyectos",
+    previousImage: "Imagen anterior",
+    nextImage: "Imagen siguiente",
     navProjects: "Proyectos",
     navContact: "Contacto",
     heroEyebrow: "Portfolio audiovisual",
@@ -237,6 +251,9 @@ const UI_TRANSLATIONS = {
     documentTitle: "Ivan Churba | Audiovisual Portfolio",
     metaDescription: "Audiovisual portfolio by Ivan Churba: editing, audiovisual generation, production, post-production, sound, and content for brands.",
     brandSubtitle: "Audiovisual portfolio",
+    skipWork: "Skip to projects",
+    previousImage: "Previous image",
+    nextImage: "Next image",
     navProjects: "Projects",
     navContact: "Contact",
     heroEyebrow: "Audiovisual portfolio",
@@ -284,8 +301,8 @@ const UI_TRANSLATIONS = {
 const FILTER_TRANSLATIONS = {
   en: {
     all: "All",
-    "edicion-generacion-ia": "Editing + Generation",
-    "generacion-imagen-video-ia": "AI Image & Video Generation",
+    "edicion-generacion-ia": "Editing + AI",
+    "generacion-imagen-video-ia": "AI image & video",
     producciones: "Productions",
   },
 };
@@ -300,6 +317,8 @@ const SECTION_TRANSLATIONS = {
 
 const PROJECT_TRANSLATIONS = {
   en: {
+    "Kit Merienda Chocolinas Rellenas": "Social media spot developed to launch the Chocolinas Rellenas Snack Kit, with a focus on product presentation, advertising rhythm, and visual impact.",
+    "Rocklets Pasta Maní": "Social media spot developed to launch the new Rocklets Peanut Butter product, with a focus on product presentation, advertising rhythm, and visual impact.",
     "Bon o Bon Supreme": "Launch commercial for the new Bon o Bon Supreme, with adaptations produced for both broadcast television and social media platforms.",
     "Cofler Extra": "Launch spot for the new Cofler Extra, featuring dynamic versions tailored for broadcast and social media.",
     "BNA Mundial": "Comprehensive advertising campaign developed for Banco Nación ahead of the 2026 World Cup, optimized for TV and digital channels.",
@@ -341,6 +360,7 @@ const ROLE_TRANSLATIONS = {
     "Asistencia de dirección": "Direction assistance",
     "Sonido directo": "Location sound",
     "Producción integral": "Full production",
+    "Producción integral grupal": "Group production",
     "Armado de storyboard": "Storyboard assembly",
     "Contenido audiovisual, edición y postproducción": "Audiovisual content, editing, and post-production",
   },
@@ -747,7 +767,7 @@ function renderHeroMontage() {
   const projects = [...featured, ...fallbackProjects].slice(0, 12);
   if (!projects.length) return;
   const cards = projects.map((project, index) => `
-    <button class="montage-item${project.brandLogo ? " has-brand-logo" : ""}" data-open-project="${escapeHtml(projectId(project))}" style="--card-index:${index}">
+    <button class="montage-item${project.brandLogo ? " has-brand-logo" : ""}" data-open-project="${escapeHtml(projectId(project))}" style="--card-index:${index}" aria-label="${escapeHtml(project.title)}">
       ${imageMarkup(project.main, "montage-image", "eager")}
       ${brandLogoMarkup(project)}
       <strong>${escapeHtml(project.title)}</strong>
@@ -785,14 +805,20 @@ function startReelAutoplay() {
   setupInfiniteReel();
   if (reelState.timer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let lastTime = 0;
+  let fractionalScroll = 0;
   const step = (time) => {
     if (!lastTime) lastTime = time;
     const delta = Math.min(time - lastTime, 40);
     lastTime = time;
     const viewport = $(".montage-viewport");
     if (viewport && !isReelPaused() && !document.hidden) {
-      viewport.scrollLeft += delta * 0.056;
+      // Preserve subpixel movement even when a browser rounds scrollLeft.
+      const target = viewport.scrollLeft + fractionalScroll + delta * 0.056;
+      viewport.scrollLeft = target;
+      fractionalScroll = target - viewport.scrollLeft;
       normalizeHeroSliderScroll();
+    } else {
+      fractionalScroll = 0;
     }
     reelState.timer = window.requestAnimationFrame(step);
   };
@@ -820,12 +846,19 @@ function resumeHeroSlider(reason = "temporary") {
 }
 
 function isReelPaused() {
-  return reelState.paused || reelState.manualPaused || reelState.hoverPaused;
+  return reelState.paused || reelState.manualPaused || reelState.hoverPaused
+    || isReelKeyboardFocused()
+    || $("#projectDrawer")?.classList.contains("is-open");
+}
+
+function isReelKeyboardFocused() {
+  return $(".montage-viewport")?.contains(document.activeElement)
+    && document.activeElement.matches(":focus-visible");
 }
 
 function normalizeHeroSliderScroll() {
   const viewport = $(".montage-viewport");
-  if (!viewport || !reelState.loopWidth) return;
+  if (!viewport || !reelState.loopWidth || isReelKeyboardFocused()) return;
   const loopWidth = reelState.loopWidth;
   if (viewport.scrollLeft >= loopWidth * 2) {
     viewport.scrollLeft -= loopWidth;
@@ -854,16 +887,20 @@ function setupInfiniteReel() {
   }
 
   const currentSets = $$(".montage-set", strip);
+  currentSets.slice(1).forEach(set => $$("button", set).forEach(button => { button.tabIndex = -1; }));
   const firstSet = currentSets[0];
   const secondSet = currentSets[1];
   reelState.loopWidth = firstSet && secondSet
-    ? secondSet.offsetLeft - firstSet.offsetLeft
+    ? secondSet.getBoundingClientRect().left - firstSet.getBoundingClientRect().left
     : firstSet?.scrollWidth || 0;
   if (!reelState.loopWidth) return;
 
   if (!reelState.loopReady) {
     viewport.scrollLeft = reelState.loopWidth;
     reelState.loopReady = true;
+  }
+  if (!viewport.dataset.reelScrollBound) {
+    viewport.dataset.reelScrollBound = "true";
     let ticking = false;
     viewport.addEventListener("scroll", () => {
       if (ticking) return;
@@ -899,7 +936,7 @@ function renderWorkFilters() {
   const root = $("#workFilters");
   if (!root) return;
   root.innerHTML = FILTERS.filter((filter) => !filter.hidden).map((filter) => `
-    <button class="filter-chip${filter.id === activeFilter ? " is-active" : ""}" data-filter="${filter.id}">
+    <button class="filter-chip${filter.id === activeFilter ? " is-active" : ""}" data-filter="${filter.id}" aria-pressed="${filter.id === activeFilter}" aria-controls="workGrid">
       ${escapeHtml(translateFilterLabel(filter))}
     </button>
   `).join("");
@@ -913,22 +950,26 @@ function renderWorkGrid() {
   grid.innerHTML = visibleProjects.map((project, index) => `
     <button class="work-card reveal is-visible${project.brandLogo ? " has-brand-logo" : ""}" data-open-project="${escapeHtml(projectId(project))}" style="--delay:${index * 24}ms">
       <span class="work-thumb">
-        ${imageMarkup(project.main, "work-image")}
+        ${imageMarkup({ ...project.main, title: project.title }, "work-image")}
         ${brandLogoMarkup(project)}
         <span class="work-hover-label">${escapeHtml(uiText("viewDetails"))}</span>
       </span>
       <span class="work-card-copy">
-        <span class="work-meta">${escapeHtml(projectSectionLabel(project.section))} · ${escapeHtml(projectType(project))}</span>
         <strong>${escapeHtml(project.title)}</strong>
+        <span class="work-meta">${escapeHtml(projectSectionLabel(project.section))} · ${escapeHtml(projectType(project))}</span>
         <span>${escapeHtml(pieceCountLabel(project))}</span>
       </span>
     </button>
   `).join("");
+  const status = $("#workStatus");
+  if (status) status.textContent = currentLanguage === "en"
+    ? `${visibleProjects.length} of ${projects.length} projects`
+    : `${visibleProjects.length} de ${projects.length} proyectos`;
   $("#workToggle")?.remove();
   if (projects.length > 6) {
     grid.insertAdjacentHTML("afterend", `
       <div class="work-toggle" id="workToggle">
-        <button class="button secondary" data-toggle-work>
+        <button class="button secondary" data-toggle-work aria-expanded="${showAllProjects}" aria-controls="workGrid">
           ${showAllProjects ? uiText("showLess") : `${uiText("viewAllProjects")} (${projects.length})`}
         </button>
       </div>
@@ -1114,6 +1155,7 @@ function closeCarouselFullscreen() {
 }
 
 function openProject(project) {
+  drawerReturnFocus = document.activeElement;
   drawerState = {
     project,
     piece: project.main,
@@ -1124,6 +1166,9 @@ function openProject(project) {
   $("#projectDrawer")?.classList.add("is-open");
   $("#projectDrawer")?.setAttribute("aria-hidden", "false");
   document.body.classList.add("drawer-open");
+  $("#projectDrawer").inert = false;
+  $$("body > header, body > main, body > .skip-link").forEach(node => { node.inert = true; });
+  $("#projectDrawer .drawer-close")?.focus({ preventScroll: true });
   scrollDrawerToTop();
 }
 
@@ -1132,8 +1177,12 @@ function closeProjectDrawer() {
   if (!drawer) return;
   drawer.classList.remove("is-open");
   drawer.classList.remove("is-gallery-fullscreen");
-  drawer.setAttribute("aria-hidden", "true");
   document.body.classList.remove("drawer-open");
+  drawer.inert = true;
+  $$("body > header, body > main, body > .skip-link").forEach(node => { node.inert = false; });
+  drawerReturnFocus?.focus({ preventScroll: true });
+  drawer.setAttribute("aria-hidden", "true");
+  drawerState.project = null;
   const body = $("#drawerBody");
   if (body) body.innerHTML = "";
 }
@@ -1249,7 +1298,7 @@ function drawerGalleryFeaturedMarkup() {
   const piece = project.pieces[galleryIndex] || project.main;
   return `
     <div class="drawer-carousel" data-carousel-scope="drawer">
-      <button class="carousel-nav carousel-nav-prev" data-drawer-carousel-prev aria-label="${escapeHtml(uiText("previousProject"))}">‹</button>
+      <button class="carousel-nav carousel-nav-prev" data-drawer-carousel-prev aria-label="${escapeHtml(uiText("previousImage"))}">‹</button>
       <figure class="carousel-frame">
         ${imageFullMarkup(piece, "carousel-image")}
         <figcaption>
@@ -1257,7 +1306,7 @@ function drawerGalleryFeaturedMarkup() {
           <span>${galleryIndex + 1} / ${project.pieces.length}</span>
         </figcaption>
       </figure>
-      <button class="carousel-nav carousel-nav-next" data-drawer-carousel-next aria-label="${escapeHtml(uiText("nextProject"))}">›</button>
+      <button class="carousel-nav carousel-nav-next" data-drawer-carousel-next aria-label="${escapeHtml(uiText("nextImage"))}">›</button>
       <button class="gallery-fullscreen-close" data-gallery-fullscreen-close aria-label="${escapeHtml(uiText("exitFullscreen"))}">×</button>
       <button class="carousel-fullscreen" data-carousel-fullscreen>${escapeHtml(uiText("fullscreen"))}</button>
     </div>
@@ -1430,6 +1479,7 @@ function bindInteractions() {
       trackEvent(`filter/${activeFilter}`, `Filter: ${filter ? translateFilterLabel(filter) : activeFilter}`);
       showAllProjects = false;
       renderWorkFilters();
+      $(`[data-filter="${activeFilter}"]`)?.focus({ preventScroll: true });
       transitionWorkGrid(renderWorkGrid);
       window.requestAnimationFrame(() => {
         $("#work")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1441,7 +1491,11 @@ function bindInteractions() {
     if (workToggle) {
       showAllProjects = !showAllProjects;
       trackEvent(`work/${showAllProjects ? "view-all" : "show-less"}`, showAllProjects ? "View all projects" : "Show less projects");
-      transitionWorkGrid(renderWorkGrid);
+      transitionWorkGrid(() => {
+        renderWorkGrid();
+        if (showAllProjects) $("#workGrid .work-card:nth-child(7)")?.focus({ preventScroll: true });
+        else $("[data-toggle-work]")?.focus({ preventScroll: true });
+      });
       if (!showAllProjects) $("#work")?.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
@@ -1625,7 +1679,18 @@ function bindInteractions() {
   });
 
   document.addEventListener("keydown", (event) => {
-    if ($("#heroMontage") && !$("#projectDrawer")?.classList.contains("is-open")) {
+    const dialog = $("#projectDrawer.is-open .drawer-panel");
+    if (dialog && event.key === "Tab") {
+      const focusable = $$("button:not([disabled]), a[href], iframe, [tabindex='0']", dialog)
+        .filter(node => node.getClientRects().length);
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault(); last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault(); first?.focus();
+      }
+    }
+    if (event.target.closest(".hero-montage") && !$("#projectDrawer")?.classList.contains("is-open")) {
       if (event.key === "ArrowLeft") {
         reelState.paused = true;
         moveReel(-1);
@@ -1681,6 +1746,7 @@ function bindInteractions() {
 
 function init() {
   if (!DATA) return;
+  if ($("#projectDrawer")) $("#projectDrawer").inert = true;
   applyStaticTranslations();
   if (document.body.dataset.page === "home" && !window.location.hash) {
     window.scrollTo(0, 0);
