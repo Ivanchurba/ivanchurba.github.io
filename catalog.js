@@ -1,3 +1,13 @@
+const HIDDEN_PROJECTS = [
+  "Hogareñas",
+  "Toddler Cambias",
+  "Zurich Hogar Gamer",
+  "Arcor Halloween",
+  "Animatic Imperial",
+  "Animatic Seguros",
+  "Semana de la Dulzura"
+];
+
 const PROJECT_PRIORITY = [
   "Alfajor GOAT",
   "Rocklets Pasta Maní",

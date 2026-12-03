@@ -5,8 +5,8 @@ const slug = v => v.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(
 const sections=PORTFOLIO_DATA.sections;
 const all=sections.flatMap((s,i)=>s.projects.map(p=>({...p,group:i+1,key:slug(s.slug+"-"+p.title)})));
 const byName=name=>all.find(p=>p.title===name);
-const ordered=[...PROJECT_PRIORITY.map(byName),...all.filter(p=>!PROJECT_PRIORITY.includes(p.title))];
-const reel=HOME_REEL_PROJECTS.filter(title=>clips[title]).map(title=>{
+const ordered=[...PROJECT_PRIORITY.map(byName),...all.filter(p=>!PROJECT_PRIORITY.includes(p.title))].filter(p=>!HIDDEN_PROJECTS.includes(p.title));
+const reel=HOME_REEL_PROJECTS.filter(title=>clips[title]&&!HIDDEN_PROJECTS.includes(title)).map(title=>{
  const p=byName(title);
  p.clip="clips/"+clips[title]+".mp4";
  p.hdClip="clips/"+clips[title]+"-hq.mp4";
