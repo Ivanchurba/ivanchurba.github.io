@@ -231,18 +231,9 @@ function renderProject(p){
  if(!detail.open)detail.showModal();
  $("#back").focus();detail.scrollTop=0;playback();
 }
-const youtubeWatchOnly = new Set(["hAiqBGWj_7Q", "vFLdSbiUKKg", "g-5pDAQby7k", "0tAJYex2H74"]);
-
 function playPiece(i){
  const x=active.pieces[i];
- const direct = youtubeWatchOnly.has(x.youtubeId);
- $("#external").hidden = direct;
- $("#screen").innerHTML = direct
-  ? `<a class="watch-poster" href="${x.youtubeUrl}" target="_blank" rel="noopener">
-       <img src="${x.preview}" alt="">
-       <span>${t("Reproducir en YouTube","Play on YouTube")} ${externalArrow}</span>
-     </a>`
-  : `<iframe title="${active.title} — ${pieceName(x)}" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/${x.youtubeId}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+ $("#screen").innerHTML = `<iframe title="${active.title} — ${pieceName(x)}" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/${x.youtubeId}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
  put("#pieceName",String(i+1).padStart(2,"0")+" / "+pieceName(x));
  $("#external").href=x.youtubeUrl;
 
