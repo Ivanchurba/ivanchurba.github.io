@@ -166,3 +166,28 @@ html{scroll-padding-top:var(--header-height,60px)}
 }
 @keyframes card-caption-in{from{opacity:.7;transform:translateY(5px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.filterDock.open nav{animation:none}}
+.out-arrow{display:inline-block;width:.94em;height:.94em;vertical-align:-.06em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#featured .out-arrow{margin-left:.35em}
+.touch-input :is(button,a,select):focus-visible{outline:none}
+@media(hover:none),(pointer:coarse){
+ .card.touch-preview>img:first-child{filter:brightness(.64)}
+ .card.touch-preview .logo{opacity:1}
+ .card img{transition:opacity .14s ease,filter .14s ease}
+ .pill:hover{background:var(--lime)}
+}
+@media(max-width:700px){
+ #hero{display:grid;grid-template-areas:"film" "intro";grid-template-columns:minmax(0,1fr);align-items:stretch;min-height:0}
+ #media{grid-area:film;touch-action:pan-y pinch-zoom}
+ #media video{pointer-events:none}
+ #hero>.reel{grid-area:film;align-self:center;position:relative;z-index:1;margin:0;padding:0 6px;pointer-events:none}
+ .reel #featured,.reel #pause,.reel #position{display:none}
+ .reel .controls{display:flex;justify-content:space-between;margin:0}
+ .reel .controls button{display:grid;place-items:center;pointer-events:auto;width:44px;height:44px;font-size:0;touch-action:manipulation}
+ .reel .controls button::before{content:"";grid-area:1/1;width:29px;height:29px;border-radius:50%;background:rgba(0,0,0,.48)}
+ .reel .controls button::after{content:"";grid-area:1/1;width:8px;height:8px;border:solid white;border-width:2px 2px 0 0;transform:rotate(45deg)}
+ .reel .controls #prev::after{transform:rotate(-135deg)}
+ .heroText{grid-area:intro}
+ .heroText{padding:24px var(--pad)}
+ .intro{margin-top:12px}
+ #cta{margin-top:18px;min-height:44px}
+}

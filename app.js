@@ -12,6 +12,8 @@ const reel=HOME_REEL_PROJECTS.filter(title=>clips[title]).map(title=>{
  p.hdClip="clips/"+clips[title]+"-hq.mp4";
  return p;
 });
+const externalArrow='<svg class="out-arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg>';
+$("#featured").insertAdjacentHTML("beforeend",externalArrow);
 const mobile=matchMedia("(max-width:700px)"), reduced=matchMedia("(prefers-reduced-motion:reduce)");
 const detail=$("#detail"), viewer=$("#viewer"), stage=$("#stage");
 let en=false, group=0, expanded=false, slide=0, paused=reduced.matches, visible=true;
@@ -113,16 +115,43 @@ dock.addEventListener("keydown",e=>{
   showFilters(false);toggle.focus({preventScroll:true});
  }
 });
-mobile.onchange=()=>{showFilters(false);grid()};
-$("#expand").onclick=()=>{
+function layoutHero(){
+ const reelBar=$(".reel");
+ if(mobile.matches)$("#media").after(reelBar);
+ else $(".heroText").append(reelBar);
+}
+layoutHero();
+mobile.onchange=()=>{layoutHero();showFilters(false);grid()};
+let touchedCard=null;
+document.documentElement.classList.toggle("touch-input",matchMedia("(pointer:coarse)").matches);
+
+function highlightTouch(card){
+ if(card===touchedCard)return;
+ touchedCard?.classList.remove("touch-preview");
+ card?.classList.add("touch-preview");
+ touchedCard=card;
+}
+const gridElement=$("#grid");
+function followTouch(event){
+ const point=event.touches.length===1&&event.touches[0];
+ highlightTouch(point?document.elementFromPoint(point.clientX,point.clientY)?.closest(".card"):null);
+}
+for(const name of ["touchstart","touchmove"])gridElement.addEventListener(name,followTouch,{passive:true});
+for(const name of ["touchend","touchcancel"])gridElement.addEventListener(name,()=>highlightTouch(null),{passive:true});
+document.addEventListener("pointerdown",e=>{
+ document.documentElement.classList.toggle("touch-input",e.pointerType==="touch");
+},{capture:true,passive:true});
+document.addEventListener("keydown",()=>document.documentElement.classList.remove("touch-input"),true);
+
+$("#expand").onclick=e=>{
  expanded=!expanded;grid();
  if(!expanded)$("#work").scrollIntoView();
- else $("#grid").children[mobile.matches?2:4].focus({preventScroll:true});
+ else if(e.detail===0)$("#grid").children[mobile.matches?2:4].focus({preventScroll:true});
 };
 function labels(){
  const p=reel[slide];
  $("#featured").href=url(p);
- put("#featured",p.title+" / "+(gallery(p)?t("Ver galería","View gallery"):t("Ver video","Watch video"))+" ↗");
+ put("#featured span",p.title+" / "+(gallery(p)?t("Ver galería","View gallery"):t("Ver video","Watch video")));
  put("#position",(slide+1)+" / "+reel.length);
  $("#pause").hidden=!video;
  put("#pause",paused?t("Reproducir","Play"):t("Pausar","Pause"));
@@ -130,7 +159,7 @@ function labels(){
 function playback(){
  const v=video;
  if(v){
-  if(paused||detail.open||document.hidden||!visible)v.pause();
+  if((mobile.matches?reduced.matches:paused)||detail.open||document.hidden||!visible)v.pause();
   else v.play().catch(e=>{if(video===v&&e.name==="NotAllowedError"){paused=true;labels()}});
  }
  labels();
@@ -161,6 +190,20 @@ function showSlide(delta){
 $("#pause").onclick=()=>{paused=!paused;playback()};
 $("#prev").onclick=()=>showSlide(-1);
 $("#next").onclick=()=>showSlide(1);
+const heroMedia=$("#media");
+let swipeStart=null;
+heroMedia.addEventListener("touchstart",event=>{
+ const finger=event.touches[0];
+ swipeStart=mobile.matches&&event.touches.length===1?{x:finger.clientX,y:finger.clientY}:null;
+},{passive:true});
+heroMedia.addEventListener("touchcancel",()=>{swipeStart=null},{passive:true});
+heroMedia.addEventListener("touchend",event=>{
+ if(!swipeStart)return;
+ const finger=event.changedTouches[0];
+ const dx=finger.clientX-swipeStart.x, dy=finger.clientY-swipeStart.y;
+ swipeStart=null;
+ if(Math.abs(dx)>=44&&Math.abs(dx)>1.5*Math.abs(dy))showSlide(dx<0?1:-1);
+},{passive:true});
 document.onvisibilitychange=playback;
 reduced.onchange=()=>{paused=reduced.matches;playback()};
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;playback()}).observe($("#media"));
@@ -177,7 +220,7 @@ function renderProject(p){
  const about=`<section class="about"><h3>${t("Sobre el proyecto","About the project")}</h3><p class="role">${t(role,ROLE_TRANSLATIONS.en[role]||role)}</p><p>${t(brief,PROJECT_TRANSLATIONS.en[p.title]||brief)}</p></section>`;
  detail.innerHTML=`<div class="row"><button id="back">← ${$("#projects").textContent}</button><button id="advance">${t("Siguiente proyecto","Next project")} →</button></div>
  <div class="row"><h2 id="title">${p.title}</h2><span class="quantity">${p.pieces.length>1?quantity(p):""}</span></div>
- ${photos?thumbs+about:`<div class="player"><div class="primary"><div id="screen"></div><div class="row"><span id="pieceName"></span><a id="external" target="_blank" rel="noopener">${t("Ver en YouTube","Watch on YouTube")} ↗</a></div>${about}</div>${p.pieces.length>1?thumbs:""}</div>`}
+ ${photos?thumbs+about:`<div class="player"><div class="primary"><div id="screen"></div><div class="row"><span id="pieceName"></span><a id="external" target="_blank" rel="noopener">${t("Ver en YouTube","Watch on YouTube")} ${externalArrow}</a></div>${about}</div>${p.pieces.length>1?thumbs:""}</div>`}
 `;
  $("#back").onclick=back;
  $("#advance").onclick=()=>{
@@ -197,7 +240,7 @@ function playPiece(i){
  $("#screen").innerHTML = direct
   ? `<a class="watch-poster" href="${x.youtubeUrl}" target="_blank" rel="noopener">
        <img src="${x.preview}" alt="">
-       <span>${t("Reproducir en YouTube","Play on YouTube")} ↗</span>
+       <span>${t("Reproducir en YouTube","Play on YouTube")} ${externalArrow}</span>
      </a>`
   : `<iframe title="${active.title} — ${pieceName(x)}" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/${x.youtubeId}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
  put("#pieceName",String(i+1).padStart(2,"0")+" / "+pieceName(x));
