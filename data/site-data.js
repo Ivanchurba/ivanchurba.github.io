@@ -800,16 +800,6 @@ window.PORTFOLIO_DATA = {
               "sizeMb": 719.6
             },
             {
-              "id": "a-generacion-coppel-mexico-entrega-final-jpg-jpg-ok-1-moda-joven-56-vino-high-300dpi-copy",
-              "title": "Moda joven - Fondo claro",
-              "type": "image",
-              "preview": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/1-moda-joven-56-vino.webp",
-              "original": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/1-moda-joven-56-vino.webp",
-              "full": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/1-moda-joven-56-vino.webp",
-              "extension": "JPG",
-              "sizeMb": 615.2
-            },
-            {
               "id": "a-generacion-coppel-mexico-entrega-final-jpg-jpg-ok-2-discapacidad-06-gris-300x300-cm-300-dpi-new-copy",
               "title": "Discapacidad - Fondo gris",
               "type": "image",
@@ -818,26 +808,6 @@ window.PORTFOLIO_DATA = {
               "full": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/2-discapacidad-06-gris-cm-300-dpi.webp",
               "extension": "JPG",
               "sizeMb": 731.4
-            },
-            {
-              "id": "a-generacion-coppel-mexico-entrega-final-jpg-jpg-ok-2-discapacidad-amarillo-300x300cm-a-300-dpi-new-copy",
-              "title": "Discapacidad - Fondo amarillo",
-              "type": "image",
-              "preview": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/2-discapacidad-amarillo-300x300cm-a-300-dpi.webp",
-              "original": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/2-discapacidad-amarillo-300x300cm-a-300-dpi.webp",
-              "full": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/2-discapacidad-amarillo-300x300cm-a-300-dpi.webp",
-              "extension": "JPG",
-              "sizeMb": 507.6
-            },
-            {
-              "id": "a-generacion-coppel-mexico-entrega-final-jpg-jpg-ok-2-moda-joven-dupla-300x300-cm-300dpi-gris-copy",
-              "title": "Moda joven dupla - Fondo gris",
-              "type": "image",
-              "preview": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/2-moda-joven-dupla-cm-gris.webp",
-              "original": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/2-moda-joven-dupla-cm-gris.webp",
-              "full": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/2-moda-joven-dupla-cm-gris.webp",
-              "extension": "JPG",
-              "sizeMb": 910.6
             },
             {
               "id": "a-generacion-coppel-mexico-entrega-final-jpg-jpg-ok-2-moda-joven-dupla-300x300-cm-300dpi-copy",
@@ -850,26 +820,6 @@ window.PORTFOLIO_DATA = {
               "sizeMb": 930.7
             },
             {
-              "id": "a-generacion-coppel-mexico-entrega-final-jpg-jpg-ok-3-lenceria-2-330x330cm-300dpi-amarilla-copy",
-              "title": "Lencería - Fondo amarillo",
-              "type": "image",
-              "preview": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/3-lenceria-2-330x330cm-amarilla.webp",
-              "original": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/3-lenceria-2-330x330cm-amarilla.webp",
-              "full": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/3-lenceria-2-330x330cm-amarilla.webp",
-              "extension": "JPG",
-              "sizeMb": 799.2
-            },
-            {
-              "id": "a-generacion-coppel-mexico-entrega-final-jpg-jpg-ok-3-lenceria-2-330x330cm-300dpi-copy",
-              "title": "Lencería - Fondo claro",
-              "type": "image",
-              "preview": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/3-lenceria-2-330x330cm.webp",
-              "original": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/3-lenceria-2-330x330cm.webp",
-              "full": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/3-lenceria-2-330x330cm.webp",
-              "extension": "JPG",
-              "sizeMb": 1358
-            },
-            {
               "id": "a-generacion-coppel-mexico-entrega-final-jpg-jpg-ok-4-deportivo-dupla-300x300-cm-300dpi-gris-copy",
               "title": "Deportivo dupla - Fondo gris",
               "type": "image",
@@ -878,26 +828,6 @@ window.PORTFOLIO_DATA = {
               "full": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/4-deportivo-dupla-cm-gris.webp",
               "extension": "JPG",
               "sizeMb": 873.4
-            },
-            {
-              "id": "a-generacion-coppel-mexico-entrega-final-jpg-jpg-ok-4-deportivo-dupla-300x300-cm-300dpi-copy",
-              "title": "Deportivo dupla - Fondo claro",
-              "type": "image",
-              "preview": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/4-deportivo-dupla-cm.webp",
-              "original": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/4-deportivo-dupla-cm.webp",
-              "full": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/4-deportivo-dupla-cm.webp",
-              "extension": "JPG",
-              "sizeMb": 1352.1
-            },
-            {
-              "id": "a-generacion-coppel-mexico-entrega-final-jpg-jpg-ok-5-mascota-22-300x300x300-amarillo-copy",
-              "title": "Mascota - Fondo amarillo",
-              "type": "image",
-              "preview": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/5-mascota-22-amarillo.webp",
-              "original": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/5-mascota-22-amarillo.webp",
-              "full": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/5-mascota-22-amarillo.webp",
-              "extension": "JPG",
-              "sizeMb": 903.4
             },
             {
               "id": "a-generacion-coppel-mexico-entrega-final-jpg-jpg-ok-5-mascota-22-300x300x300-copy",
@@ -910,16 +840,6 @@ window.PORTFOLIO_DATA = {
               "sizeMb": 532.9
             },
             {
-              "id": "a-generacion-coppel-mexico-entrega-final-jpg-jpg-ok-dupla-moda-joven-300x300-a-300dpi-amarillo-copy",
-              "title": "Dupla moda joven - Fondo amarillo",
-              "type": "image",
-              "preview": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/dupla-moda-joven-a-amarillo.webp",
-              "original": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/dupla-moda-joven-a-amarillo.webp",
-              "full": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/dupla-moda-joven-a-amarillo.webp",
-              "extension": "JPG",
-              "sizeMb": 849.6
-            },
-            {
               "id": "a-generacion-coppel-mexico-entrega-final-jpg-jpg-ok-dupla-moda-joven-300x300-a-300dpi-gris-copy",
               "title": "Dupla moda joven - Fondo gris",
               "type": "image",
@@ -930,16 +850,6 @@ window.PORTFOLIO_DATA = {
               "sizeMb": 815.3
             },
             {
-              "id": "a-generacion-coppel-mexico-entrega-final-jpg-jpg-ok-dupla-nin-os-08-amarillo-300x300cm300dpi-copy",
-              "title": "Niños - Fondo amarillo",
-              "type": "image",
-              "preview": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/ninos-amarillo.webp",
-              "original": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/ninos-amarillo.webp",
-              "full": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/ninos-amarillo.webp",
-              "extension": "JPG",
-              "sizeMb": 1243.6
-            },
-            {
               "id": "a-generacion-coppel-mexico-entrega-final-jpg-jpg-ok-dupla-nin-os-08-gris-300x300cm300dpi-copy",
               "title": "Niños - Fondo gris",
               "type": "image",
@@ -948,16 +858,6 @@ window.PORTFOLIO_DATA = {
               "full": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/ninos-gris.webp",
               "extension": "JPG",
               "sizeMb": 864.3
-            },
-            {
-              "id": "a-generacion-coppel-mexico-entrega-final-jpg-jpg-ok-embarazada-06-amarillo-300x300-cm-300-dpi-copy",
-              "title": "Embarazada - Fondo amarillo",
-              "type": "image",
-              "preview": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/embarazada-06-amarillo-cm-300-dpi.webp",
-              "original": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/embarazada-06-amarillo-cm-300-dpi.webp",
-              "full": "assets/media/optimized/02-generacion-imagenes-ia/coppel-mexico/webp/embarazada-06-amarillo-cm-300-dpi.webp",
-              "extension": "JPG",
-              "sizeMb": 1114
             },
             {
               "id": "a-generacion-coppel-mexico-entrega-final-jpg-jpg-ok-embarazada-06-gris-300x300-cm-300-dpi-copy",
