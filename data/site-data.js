@@ -14,6 +14,75 @@ window.PORTFOLIO_DATA = {
       "slug": "edicion-generacion-ia",
       "projects": [
         {
+          "title": "Águila Extrafinos",
+          "brandLogo": "assets/logos/aguila-extrafinos.png",
+          "kind": "gallery",
+          "description": "Imágenes de campaña y tres piezas audiovisuales para Águila Extrafinos, la línea de tabletas de alto cacao de Grupo Arcor.",
+          "role": "Generación de imágenes y video · Edición",
+          "mainId": "aguila-extrafinos-c1",
+          "main": {
+            "id": "aguila-extrafinos-c1",
+            "title": "C1",
+            "full": "assets/extrafinos/c1.webp",
+            "preview": "assets/extrafinos/cover-c1.webp"
+          },
+          "pieces": [
+            {
+              "id": "aguila-extrafinos-a1",
+              "title": "A1",
+              "full": "assets/extrafinos/a1.webp",
+              "preview": "assets/extrafinos/a1.webp"
+            },
+            {
+              "id": "aguila-extrafinos-a2",
+              "title": "A2",
+              "full": "assets/extrafinos/a2.webp",
+              "preview": "assets/extrafinos/a2.webp"
+            },
+            {
+              "id": "aguila-extrafinos-c1",
+              "title": "C1",
+              "full": "assets/extrafinos/c1.webp",
+              "preview": "assets/extrafinos/c1.webp"
+            },
+            {
+              "id": "aguila-extrafinos-d1",
+              "title": "D1",
+              "full": "assets/extrafinos/d1.webp",
+              "preview": "assets/extrafinos/d1.webp"
+            },
+            {
+              "id": "aguila-extrafinos-d3",
+              "title": "D3",
+              "full": "assets/extrafinos/d3.webp",
+              "preview": "assets/extrafinos/d3.webp"
+            },
+            {
+              "id": "aguila-extrafinos-f2",
+              "title": "F2",
+              "full": "assets/extrafinos/f2.webp",
+              "preview": "assets/extrafinos/f2.webp"
+            }
+          ],
+          "videos": [
+            {
+              "title": "Video 1",
+              "youtubeId": "0mUbCUyGSQ8",
+              "poster": "assets/extrafinos/video-1.jpg"
+            },
+            {
+              "title": "Video 2",
+              "youtubeId": "u8IGQwO0dLM",
+              "poster": "assets/extrafinos/video-2.jpg"
+            },
+            {
+              "title": "Video 3",
+              "youtubeId": "EU-C-MHBSJg",
+              "poster": "assets/extrafinos/video-3.jpg"
+            }
+          ]
+        },
+        {
           "title": "Kit Merienda Chocolinas Rellenas",
           "description": "Spot desarrollado para comunicar el lanzamiento del Kit Merienda de Chocolinas Rellenas en redes sociales, con foco en presentación de producto, ritmo publicitario e impacto visual.",
           "kind": "video",

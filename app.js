@@ -23,7 +23,7 @@ try{en=localStorage.getItem("ic2-language")==="en"}catch{}
 const t=(es,english)=>en?english:es;
 const names=()=>t(["Todos","Edición + IA","Imagen y video IA","Producciones"],["All","Editing + AI","AI image & video","Productions"]);
 const gallery=p=>p.kind==="gallery";
-const quantity=p=>p.pieces.length+" "+(gallery(p)?t("imágenes","images"):t("videos","videos"));
+const quantity=p=>p.pieces.length+" "+(gallery(p)?t("imágenes","images"):t("videos","videos"))+(p.videos?.length?" · "+p.videos.length+" videos":"");
 const list=()=>ordered.filter(p=>!group||p.group===group);
 const url=p=>"#project/"+p.key;
 function translate(){
@@ -60,7 +60,7 @@ function updateFilterControls(){
  $("#filterToggle").ariaLabel=t("Filtrar proyectos","Filter projects")+" · "+names()[group];
 }
 function grid(){
- const items=list(), limit=mobile.matches?2:4, shown=expanded?items:items.slice(0,limit);
+ const items=list(), limit=group && mobile.matches?2:4, shown=expanded?items:items.slice(0,limit);
  put("#heading","/ "+$("#projects").textContent+" ("+items.length+")");
  updateFilterControls();
  $("#grid").innerHTML=shown.map(p=>`<a class="card" href="${url(p)}"><img loading="lazy" src="${p.main.preview}" alt="">
@@ -213,15 +213,26 @@ Object.assign(PIECE_TRANSLATIONS.en,{"Moda joven dupla - Fondo gris":"Youth fash
 function pieceName(x){return t(x.title,PIECE_TRANSLATIONS.en[x.title]||x.title.replace(/^Foto /,"Photo "))}
 function renderProject(p){
  active=p;
- const info=PROJECT_DETAILS[p.title], role=info?.role||"Contenido audiovisual, edición y postproducción";
+ const info=PROJECT_DETAILS[p.title], role=p.role??info?.role??"Contenido audiovisual, edición y postproducción";
  const brief=info?.brief||p.description;
  const photos=gallery(p);
  const thumbs=`<div class="thumbs ${p.title==="Storyboard Prosegur"?"wide":""}">${p.pieces.map((x,i)=>`<button data-index="${i}"><img loading="lazy" src="${photos?x.full:x.preview}" alt="${photos?pieceName(x):""}">${photos?"":pieceName(x)}</button>`).join("")}</div>`;
- const about=`<section class="about"><h3>${t("Sobre el proyecto","About the project")}</h3><p class="role">${t(role,ROLE_TRANSLATIONS.en[role]||role)}</p><p>${t(brief,PROJECT_TRANSLATIONS.en[p.title]||brief)}</p></section>`;
+ const films=p.videos?.length?`<section class="campaign-films"><div class="film-screen"></div><div class="film-picker"></div></section>`:"";
+ const about=`<section class="about"><h3>${t("Sobre el proyecto","About the project")}</h3>${role?`<p class="role">${t(role,ROLE_TRANSLATIONS.en[role]||role)}</p>`:""}<p>${t(brief,PROJECT_TRANSLATIONS.en[p.title]||brief)}</p></section>`;
  detail.innerHTML=`<div class="row"><button id="back">← ${$("#projects").textContent}</button><button id="advance">${t("Siguiente proyecto","Next project")} →</button></div>
  <div class="row"><h2 id="title">${p.title}</h2><span class="quantity">${p.pieces.length>1?quantity(p):""}</span></div>
- ${photos?thumbs+about:`<div class="player"><div class="primary"><div id="screen"></div><div class="row"><span id="pieceName"></span><a id="external" target="_blank" rel="noopener">${t("Ver en YouTube","Watch on YouTube")} ${externalArrow}</a></div>${about}</div>${p.pieces.length>1?thumbs:""}</div>`}
+ ${photos?(films?`<div class="campaign-layout">${films}<div class="campaign-gallery">${thumbs}${about}</div></div>`:thumbs+about):`<div class="player"><div class="primary"><div id="screen"></div><div class="row"><span id="pieceName"></span><a id="external" target="_blank" rel="noopener">${t("Ver en YouTube","Watch on YouTube")} ${externalArrow}</a></div>${about}</div>${p.pieces.length>1?thumbs:""}</div>`}
 `;
+ if(films){
+  const selectFilm=(index)=>{
+   const v=p.videos[index];
+   detail.querySelector(".film-screen").innerHTML=`<iframe title="${p.title} · ${v.title}" src="https://www.youtube-nocookie.com/embed/${v.youtubeId}?playsinline=1&rel=0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><a target="_blank" rel="noopener" href="https://youtu.be/${v.youtubeId}">${t("Ver en YouTube","Watch on YouTube")} ${externalArrow}</a>`;
+   const picker=detail.querySelector(".film-picker");
+   picker.innerHTML=p.videos.map((film,i)=>i===index?"":`<button data-film="${i}"><img src="${film.poster}" alt="">${film.title}</button>`).join("");
+   picker.querySelectorAll("button").forEach(b=>b.onclick=()=>selectFilm(Number(b.dataset.film)));
+  };
+  selectFilm(0);
+ }
  $("#back").onclick=back;
  $("#advance").onclick=()=>{
   const items=list().includes(p)?list():ordered;
@@ -251,6 +262,8 @@ function zoom(on){
  put("#zoom",on?"Zoom −":"Zoom +");
 }
 function showPhoto(i){
+ const film=detail.querySelector(".film-screen iframe");
+ if(film)film.src=film.src;
  piece=i;const x=active.pieces[i];
  put("#caption",active.title+"  "+(i+1)+" / "+active.pieces.length);
  put("#closeView",t("Cerrar ×","Close ×"));put("#tiles",t("Miniaturas","Thumbnails"));

@@ -10,9 +10,10 @@ const HIDDEN_PROJECTS = [
 
 const PROJECT_PRIORITY = [
   "Alfajor GOAT",
-  "Rocklets Pasta Maní",
   "Bon o Bon Supreme",
+  "Águila Extrafinos",
   "Cofler Extra",
+  "Rocklets Pasta Maní",
   "BNA Mundial",
   "Kit Merienda Chocolinas Rellenas",
   "Copas Racing",
@@ -308,3 +309,5 @@ const clips={
   "Bon o Bon Supreme": "bon-o-bon",
   "Cofler Extra": "extra"
 };
+
+PROJECT_TRANSLATIONS.en["Águila Extrafinos"]="Selected work from the Águila Extrafinos campaign.";

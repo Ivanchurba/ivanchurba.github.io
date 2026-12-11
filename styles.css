@@ -193,3 +193,23 @@ html{scroll-padding-top:var(--header-height,60px)}
 }
 
 @media(max-width:700px) and (orientation:landscape){#media{aspect-ratio:16/9}}
+
+.campaign-films{margin:2em 0}
+.film-screen iframe{display:block;height:min(65vh,640px);width:100%;background:black;border:0}
+.film-screen a{display:inline-block;margin:.7em 0}
+.film-picker{display:flex;gap:1em}
+.film-picker img{display:block;width:64px;aspect-ratio:9/16;object-fit:cover}
+
+
+
+.campaign-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(16px,3vw,48px);align-items:start;margin:1rem auto;max-width:1120px}
+.campaign-layout .campaign-films{margin:0}
+.campaign-gallery .about{margin:1rem 0 0}
+.campaign-layout iframe{width:100%;height:auto;aspect-ratio:9/16}
+.campaign-layout .thumbs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.campaign-layout .thumbs img{aspect-ratio:3/4}
+@media(max-width:650px){
+ .campaign-layout{grid-template-columns:1fr}
+ .campaign-layout .campaign-films{width:min(100%,36vh);margin:auto}
+ .campaign-layout .thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
