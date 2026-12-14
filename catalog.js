@@ -9,10 +9,11 @@ const HIDDEN_PROJECTS = [
 ];
 
 const PROJECT_PRIORITY = [
-  "Alfajor GOAT",
+  "Açaí Bowl",
   "Bon o Bon Supreme",
   "Águila Extrafinos",
   "Cofler Extra",
+  "Alfajor GOAT",
   "Rocklets Pasta Maní",
   "BNA Mundial",
   "Kit Merienda Chocolinas Rellenas",
@@ -219,6 +220,8 @@ const PROJECT_TRANSLATIONS = {
 
 const ROLE_TRANSLATIONS = {
   en: {
+    "Generación de imágenes y video IA": "AI image and video generation",
+    "Edición, generación de imágenes y video IA": "Editing, AI image and video generation",
     "Edición de video": "Video editing",
     "Generación de imagen IA": "AI image generation",
     "Generación de video IA": "AI video generation",
@@ -310,4 +313,6 @@ const clips={
   "Cofler Extra": "extra"
 };
 
-PROJECT_TRANSLATIONS.en["Águila Extrafinos"]="Selected work from the Águila Extrafinos campaign.";
+PROJECT_TRANSLATIONS.en["Águila Extrafinos"]="A series of images and three films created for Grupo Arcor’s Águila Extrafinos campaign, highlighting the texture of the chocolate and the different varieties in the range.";
+
+PROJECT_TRANSLATIONS.en["Açaí Bowl"]="Four spots created for the launch of Arcor’s Açaí Bowl, showing different ways to prepare and enjoy the product.";

@@ -17,8 +17,8 @@ window.PORTFOLIO_DATA = {
           "title": "Águila Extrafinos",
           "brandLogo": "assets/logos/aguila-extrafinos.png",
           "kind": "gallery",
-          "description": "Imágenes de campaña y tres piezas audiovisuales para Águila Extrafinos, la línea de tabletas de alto cacao de Grupo Arcor.",
-          "role": "Generación de imágenes y video · Edición",
+          "description": "Serie de imágenes y tres piezas audiovisuales desarrolladas para la campaña de Águila Extrafinos de Grupo Arcor, con foco en la textura del chocolate y la presentación de las distintas variedades.",
+          "role": "Edición, generación de imágenes y video IA",
           "mainId": "aguila-extrafinos-c1",
           "main": {
             "id": "aguila-extrafinos-c1",
@@ -1633,6 +1633,56 @@ window.PORTFOLIO_DATA = {
           "brandLogo": "assets/logos/t-mobile.png",
           "brandLogoAnimation": "spotlight",
           "brandLogoTreatment": "warm-mono"
+        },
+        {
+          "title": "Açaí Bowl",
+          "brandLogo": "assets/logos/arcor.png",
+          "kind": "video",
+          "role": "Generación de imágenes y video IA",
+          "description": "Cuatro spots desarrollados para comunicar el lanzamiento de Açaí Bowl de Arcor, con distintas propuestas de preparación y consumo del producto.",
+          "mainId": "acai-living",
+          "main": {
+            "title": "Living",
+            "id": "acai-living",
+            "preview": "assets/acai/portada-09.jpg",
+            "youtubeId": "P6kHgjbDM6E",
+            "youtubeUrl": "https://youtu.be/P6kHgjbDM6E",
+            "provider": "youtube"
+          },
+          "pieces": [
+            {
+              "title": "Living",
+              "id": "acai-living",
+              "preview": "assets/acai/living-b.jpg",
+              "youtubeId": "P6kHgjbDM6E",
+              "youtubeUrl": "https://youtu.be/P6kHgjbDM6E",
+              "provider": "youtube"
+            },
+            {
+              "title": "Pileta",
+              "id": "acai-pileta",
+              "preview": "assets/acai/pileta.jpg",
+              "youtubeId": "PrRPnIKJjN8",
+              "youtubeUrl": "https://youtu.be/PrRPnIKJjN8",
+              "provider": "youtube"
+            },
+            {
+              "title": "Gaming",
+              "id": "acai-gaming",
+              "preview": "assets/acai/gaming.jpg",
+              "youtubeId": "OndbKwpxSks",
+              "youtubeUrl": "https://youtu.be/OndbKwpxSks",
+              "provider": "youtube"
+            },
+            {
+              "title": "Parador",
+              "id": "acai-parador",
+              "preview": "assets/acai/parador.jpg",
+              "youtubeId": "h0RRRTLSlpc",
+              "youtubeUrl": "https://youtu.be/h0RRRTLSlpc",
+              "provider": "youtube"
+            }
+          ]
         }
       ]
     },
