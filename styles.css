@@ -40,7 +40,7 @@ select{display:none}
 .card img{transition:.35s}
 .card .logo{inset:34% 33%;width:34%;height:24%;object-fit:contain;opacity:0;z-index:1}
 .card .logo[src*=chocolinas]{filter:brightness(0) invert(1)}
-@media(hover:hover){.card:hover>img:first-child{transform:scale(1.035);filter:brightness(.58)}.card:hover .logo{opacity:1}#featured:hover,.email:hover,dialog a:hover{text-decoration:underline}}
+@media(hover:hover){.card:hover>img:first-child{transform:scale(1.035);filter:brightness(.58)}.card:hover .logo{opacity:1}#featured:hover,.email:hover,dialog a:not(header > a:first-child):hover{text-decoration:underline}}
 .more{padding:clamp(30px,3vw,50px) var(--pad)}
 footer{clip-path:polygon(0 3.5vw,100% 0,100% 100%,0 100%);padding:4.8vw var(--pad) 1.8vw}
 footer h2{font-size:min(5vw,80px)}
@@ -213,3 +213,14 @@ html{scroll-padding-top:var(--header-height,60px)}
  .campaign-layout .campaign-films{width:min(100%,36vh);margin:auto}
  .campaign-layout .thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+#detail{padding-top:0;scroll-padding-top:calc(var(--header-height,60px) + 16px)}
+#detail header{
+ position:sticky;
+ top:0;
+ margin:0 calc(-1 * var(--pad)) clamp(14px,1.5vw,24px);
+ background:#000;
+}
+#detail header::before{display:none}
+#detail header .segment button{color:white;min-width:0;min-height:0}
+#detail header .segment [aria-pressed=true]{color:var(--bg)}

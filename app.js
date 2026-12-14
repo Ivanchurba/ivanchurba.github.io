@@ -17,6 +17,16 @@ $("#featured").insertAdjacentHTML("beforeend",externalArrow);
 const mobile=matchMedia("(max-width:700px)"), reduced=matchMedia("(prefers-reduced-motion:reduce)");
 const detail=$("#detail"), viewer=$("#viewer"), stage=$("#stage");
 let en=false, group=0, expanded=false, slide=0, paused=reduced.matches, visible=true;
+const header=$("header"), strip=$(".strip");
+header.addEventListener("click",event=>{
+ const link=event.target.closest("a");
+ if(!detail.open||!link||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ returnPoint=null;
+ navigate(link.hash,true);
+ $(link.hash).scrollIntoView({behavior:"instant"});
+ link.focus({preventScroll:true});
+});
 let returnPoint;
 let active, piece, opener, video, timer;
 try{en=localStorage.getItem("ic2-language")==="en"}catch{}
@@ -47,6 +57,16 @@ function translate(){
  $("nav").innerHTML=names().map((label,i)=>'<button data-group="'+i+'">'+label+'</button>').join("");
 
  grid(); labels();
+ if(detail.open){
+  const project=active;
+  const selected=detail.querySelector("[data-film]") && detail.querySelector("iframe")?.src;
+  renderProject(project);
+  if(selected){
+   const index=project.videos.findIndex(v=>selected.includes(v.youtubeId));
+   detail.querySelector('[data-film="'+index+'"]')?.click();
+  }
+  if(!gallery(project))route();
+ }
 }
 function resetCopy(){put("#copy",t("Copiar mail","Copy email"))}
 $("#copy").onclick=async()=>{
@@ -239,6 +259,7 @@ function renderProject(p){
   navigate(url(items[(items.indexOf(p)+1)%items.length]),true);
  };
  detail.querySelectorAll("[data-index]").forEach((b,i)=>b.onclick=()=>navigate(url(p)+"/"+(i+1),!photos));
+ detail.prepend(header);
  if(!detail.open)detail.showModal();
  $("#back").focus();detail.scrollTop=0;playback();
 }
@@ -323,7 +344,12 @@ function route(){
  }
  if(!p){
   if(detail.open){
-   detail.close();detail.replaceChildren();active=null;playback();
+   detail.close();$("#skip").after(header);detail.replaceChildren();active=null;playback();
+   if(location.hash==="#top"){
+    $("header>a").focus({preventScroll:true});
+    window.scrollTo({top:0,behavior:"instant"});
+    return;
+   }
    const target=opener?.isConnected?opener:([...document.querySelectorAll(".card")].find(a=>a.hash===opener?.hash)||$("#projects"));
    target.focus({preventScroll:true});
    if(returnPoint?.hash===location.hash)scrollTo({top:returnPoint.y,behavior:"instant"});
@@ -340,7 +366,7 @@ group=Math.max(0,sections.findIndex(s=>s.slug===query.get("section"))+1);
 if(query.has("project")&&!location.hash)history.replaceState(null,"","#project/"+encodeURIComponent(query.get("project")));
 translate();route();showSlide(0);
 
-const header=$("header"), strip=$(".strip");
+
 function syncHeader(){
  const end=strip.getBoundingClientRect().top+scrollY-header.getBoundingClientRect().bottom;
  const media=$("#media").getBoundingClientRect();
